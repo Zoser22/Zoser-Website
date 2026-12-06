@@ -1,0 +1,15 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/about/page": "/about",
+  "/account/page": "/account",
+  "/careers/page": "/careers",
+  "/categories/[slug]/page": "/categories/[slug]",
+  "/checkout/page": "/checkout",
+  "/contact/page": "/contact",
+  "/orders/page": "/orders",
+  "/page": "/",
+  "/products/[slug]/page": "/products/[slug]",
+  "/products/page": "/products",
+  "/shop/page": "/shop"
+}

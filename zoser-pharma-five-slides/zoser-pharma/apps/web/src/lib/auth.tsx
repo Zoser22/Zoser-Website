@@ -42,7 +42,7 @@ function write(key: string, value: unknown) {
   } catch {}
 }
 const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));
-async function hashPassword(password: string, salt: Uint8Array) {
+async function hashPassword(password: string, salt: Uint8Array<ArrayBuffer>) {
   const key = await crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(password),
@@ -110,7 +110,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const users = read<Record<string, Stored>>(USERS, {});
         if (users[email])
           return "An account with this email already exists. Please sign in.";
-        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const salt = crypto.getRandomValues(new Uint8Array(16) as Uint8Array<ArrayBuffer>);
         const stored: Stored = {
           name: d.name.trim(),
           region: d.region,
@@ -132,7 +132,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const stored = read<Record<string, Stored>>(USERS, {})[email];
         const bad = "Incorrect email or password.";
         if (!stored) return bad;
-        const salt = Uint8Array.from(atob(stored.salt), (c) => c.charCodeAt(0));
+        const salt = Uint8Array.from(atob(stored.salt), (c) => c.charCodeAt(0)) as Uint8Array<ArrayBuffer>;
         if ((await hashPassword(password, salt)) !== stored.hash) return bad;
         write(SESSION, email);
         setUser(publicProfile(stored));
