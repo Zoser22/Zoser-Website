@@ -42,7 +42,7 @@ function write(key: string, value: unknown) {
   } catch {}
 }
 const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));
-async function hashPassword(password: string, salt: Uint8Array) {
+async function hashPassword(password: string, salt: Uint8Array<ArrayBuffer>) {
   const key = await crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(password),
