@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Header, Footer } from "@/components/Shell";
+import { PillNav } from "@/components/PillNav";
+import { Footer } from "@/components/Shell";
 import { CartDrawer } from "@/components/CartDrawer";
 import { CartProvider } from "@/lib/cart";
 import { AuthProvider } from "@/lib/auth";
@@ -22,7 +23,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <AuthProvider>
           <CartProvider>
-            <Header />
+            <PillNav />
             <main id="main">{children}</main>
             <Footer />
             <CartDrawer />
