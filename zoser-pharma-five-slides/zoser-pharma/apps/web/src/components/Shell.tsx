@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icons";
-import { offerPath } from "@/lib/catalog";
+
 import { useCart } from "@/lib/cart";
 import { useAuth } from "@/lib/auth";
 import { products, label } from "@/lib/catalog";
@@ -122,14 +122,6 @@ export function Header() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <div className="promo">
-        <Link href={offerPath}>
-          <Icon name="tag" size={15} />
-          <strong>Black Friday</strong>
-          <span>Buy 2 Double Care gels, get 1 free</span>
-          <Icon name="arrow" size={15} />
-        </Link>
-      </div>
       <header className="header">
         <div className="container header-row">
           <Link href="/" aria-label="ZOSER Pharma home">

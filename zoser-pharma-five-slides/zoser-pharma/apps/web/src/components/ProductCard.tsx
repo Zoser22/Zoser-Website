@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { label, price, type Product } from "@/lib/catalog";
 import { Icon } from "./Icons";
+
 export function ProductCard({ product }: { product: Product }) {
   const { title, pack, range } = label(product);
   return (
@@ -14,9 +15,6 @@ export function ProductCard({ product }: { product: Product }) {
             src={product.gallery[0].path}
             alt={title + " packaging"}
           />
-          {product.name.startsWith("DOUBLE CARE") && (
-            <span className="offer-tag">2 + 1 offer</span>
-          )}
         </div>
         <div className="card-meta">
           <span>{range}</span>
