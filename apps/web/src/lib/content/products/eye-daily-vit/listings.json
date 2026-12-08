@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "eye-daily-vit-30-capsules",
+    "name": "EYE DAILY VIT 30 CAPSULES",
+    "source": "https://www.zoserpharma.com/product-page/eye-daily-vit-30-capsules",
+    "description": "مكمل غذائي متكامل لصحة العين بعبوة 30 كبسولة (تركيبة 2 في 1)، يجمع بين اللوتين والزياكسانثين مع الفيتامينات والمعادن ومضادات الأكسدة لحماية العين من الضوء الأزرق وإجهاد الشاشات اليومي.",
+    "listedPrice": {
+      "amount": 200.0,
+      "currency": "EGP"
+    },
+    "gallery": [
+      {
+        "path": "/assets/products/eye-daily-vit/gallery/eye-daily-vit-head.webp",
+        "source": "",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "path": "/assets/products/eye-daily-vit/box/front.jpg",
+        "source": "",
+        "width": 1024,
+        "height": 1024
+      }
+    ],
+    "categories": [
+      "adult-vitamins"
+    ]
+  }
+]

@@ -1,0 +1,133 @@
+.promo {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+}
+.promo a {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 12px;
+}
+.promo strong {
+  color: #ffc78e;
+}
+.promo span {
+  border-left: 1px solid #827363;
+  padding-left: 12px;
+}
+.header {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  background: white;
+  z-index: 3;
+}
+.header-row,
+.header-actions,
+.main-nav {
+  display: flex;
+  align-items: center;
+}
+.header-row {
+  height: 88px;
+  justify-content: space-between;
+  gap: 30px;
+}
+.logo {
+  display: block;
+  width: 112px;
+  height: 63px;
+  position: relative;
+  overflow: hidden;
+}
+.logo img {
+  width: 164.4%;
+  height: auto;
+  max-width: none;
+  position: absolute;
+  left: -32%;
+  top: -87%;
+}
+.main-nav {
+  height: 100%;
+  gap: clamp(18px, 2.7vw, 42px);
+}
+.main-nav a {
+  display: grid;
+  align-items: center;
+  height: 100%;
+  position: relative;
+  font-size: 13px;
+  font-weight: 600;
+}
+.main-nav [aria-current] {
+  color: var(--deep);
+}
+.main-nav [aria-current]:after {
+  position: absolute;
+  content: "";
+  height: 3px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--orange);
+}
+.header-actions {
+  gap: 13px;
+}
+.icon-button,
+.round {
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 41px;
+  height: 41px;
+}
+.shop-button,
+.button {
+  background: var(--deep);
+  color: white;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.shop-button {
+  background: var(--ink);
+  padding: 12px 22px;
+  border-radius: 24px;
+}
+.button:hover,
+.shop-button:hover {
+  background: #703016;
+  text-decoration: none;
+}
+.mobile-only {
+  display: none;
+}
+.header-search {
+  position: absolute;
+  right: 4%;
+  top: 100%;
+  display: flex;
+  gap: 10px;
+  border: 1px solid var(--line);
+  padding: 14px;
+  border-radius: 0 0 12px 12px;
+  background: white;
+  box-shadow: 0 10px 30px #39280c18;
+}
+.header-search input {
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}

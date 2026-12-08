@@ -1,0 +1,39 @@
+.range-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 64px;
+}
+.range-tile {
+  display: grid;
+  grid-template-columns: 1fr 37%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff0df;
+}
+.range-tile > div {
+  padding: clamp(20px, 3vw, 40px);
+  align-self: center;
+}
+.range-tile img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.range-tile span {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 650;
+  margin-top: 16px;
+}
+.range-1 {
+  background: #f6efe2;
+}
+.range-tile:hover {
+  text-decoration: none;
+}
+.range-tile:hover span {
+  text-decoration: underline;
+}
