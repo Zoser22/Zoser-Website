@@ -473,6 +473,21 @@ footer a:hover{color:#FFC078}
 .codone p{font-size:15px;line-height:1.8;color:#4A423B;margin:14px 0 24px}
 [hidden]{display:none !important}
 
+
+/* blurred scene behind the pack (cards and product page) */
+.scene-bg{background:linear-gradient(180deg,#FBEFE2 0%,#F6E3D2 100%)}
+.scene-bg::before{content:"";position:absolute;inset:0;background:var(--bg) center bottom/cover no-repeat;transition:transform 400ms ease-out}
+.plate.scene-bg img{padding:20px 26px calc(var(--plate-h) * .13);object-position:center bottom;transform-origin:50% 100%;
+ filter:drop-shadow(0 3px 3px rgba(90,45,15,.28)) drop-shadow(0 14px 16px rgba(90,45,15,.18))}
+.plate.scene-bg::after{background:rgba(90,45,15,.06)}
+@media (hover:hover){ .card:hover .scene-bg::before{transform:scale(1.06)} }
+.gmain.scene-bg{position:relative}
+.gmain.scene-bg img{position:relative;z-index:1;padding:48px 64px 70px;object-position:center bottom;
+ filter:drop-shadow(0 4px 4px rgba(90,45,15,.28)) drop-shadow(0 20px 22px rgba(90,45,15,.2))}
+.gmain.scene-bg.photo::before{display:none}
+.gmain.scene-bg.photo img{padding:0;object-position:center;filter:none}
+@media (max-width:599px){ .gmain.scene-bg img{padding:32px 40px 46px} .plate.scene-bg img{padding:14px 16px calc(var(--plate-h) * .12)} }
+
 /* ================= RESPONSIVE (spec §3.2) ================= */
 @media (max-width:1439px){
  :root{--h1:58.9px;--h2:35px;--cta-h2:36.8px}

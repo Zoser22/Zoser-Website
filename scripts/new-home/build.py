@@ -330,7 +330,7 @@ def page(title, desc, body, cls=""):
 def card(key, tag=True):
     p = BY[key]
     t = f'<span class="tag">{"Kids" if p["cat"] == "kids" else "Adults"}</span>' if tag else ""
-    return f"""      <article class="card" data-cat="{p["cat"]}"><a class="plate" href="{purl(key)}">{t}<img src="{B}/img/{p["pk"]}" alt="{e(p["name"])} pack" loading="lazy"></a>
+    return f"""      <article class="card" data-cat="{p["cat"]}"><a class="plate scene-bg" style="--bg:url({B}/img/bg/bg-{key}.webp)" href="{purl(key)}">{t}<img src="{B}/img/{p["pk"]}" alt="{e(p["name"])} pack" loading="lazy"></a>
         <div class="meta"><h3><a href="{purl(key)}">{e(p["name"])}</a></h3><div class="sub">{e(p["sub"])}</div>
         <div class="row"><span class="price">{p["price"]}<i>EGP</i></span><button type="button" class="add" data-add="{key}" aria-label="Add {e(p["name"])} to cart"><span class="l">Add to cart</span><span class="s">Add</span></button></div></div></article>"""
 
@@ -458,7 +458,7 @@ def build_product(key):
     p = BY[key]
     n = p["imgs"]
     imgs = [f"{B}/img/p/{key}-{i}.webp" for i in range(n)]
-    main = f'<div class="gmain"><img id="gimg" src="{imgs[0]}" alt="{e(p["alts"][0])}"></div>'
+    main = f'<div class="gmain scene-bg" style="--bg:url({B}/img/bg/bg-{key}.webp)"><img id="gimg" src="{imgs[0]}" alt="{e(p["alts"][0])}"></div>'
     thumbs = "".join(
         f'<button type="button" class="gth{" on" if i == 0 else ""}" data-src="{src}" data-alt="{e(p["alts"][i])}" aria-label="Show image {i + 1}"><img src="{src}" alt="" loading="lazy"></button>'
         for i, src in enumerate(imgs))
