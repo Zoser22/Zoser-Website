@@ -37,7 +37,7 @@ PRODUCTS = [
     dict(
         key="liprone", name="Liprone", sub="Liposomal iron drops · 30 ml", cat="kids", price=200,
         pk="pk_liprone.webp", imgs=5,
-        alts=["Liprone pack, front", "Liprone pack and dropper", "Liprone pack", "Liprone with a child", "Liprone pack label"],
+        alts=["Liprone pack, front", "Liprone pack and dropper", "Liprone with a child", "Liprone at home", "Liprone pack label"],
         desc="Liposomal iron drops for children, with vitamin C, vitamin B12 and folic acid. "
              "Supports the normal formation of red blood cells and haemoglobin.",
         facts=[("Form", "Oral drops with a dropper"), ("Size", "30 ml"), ("Age", "From 6 months")],
@@ -290,7 +290,7 @@ def footer():
         <div class="fp1">Dietary supplements for kids and adults, made in Egypt. Clear doses, printed on every pack.</div>
         <div class="fsoc">{soc}</div>
       </div>
-      <div><h6>Shop</h6><ul><li><a href="{B}/products/">All products</a></li><li><a href="{B}/kids/">Kids</a></li><li><a href="{B}/adults/">Adults</a></li><li><a href="{B}/#bundles">Bundles</a></li></ul></div>
+      <div><h6>Shop</h6><ul><li><a href="{B}/products/">All products</a></li><li><a href="{B}/kids/">Kids</a></li><li><a href="{B}/adults/">Adults</a></li></ul></div>
       <div><h6>Company</h6><ul><li><a href="{B}/about/">About Zoser</a></li><li><a href="{B}/contact/">Contact</a></li><li><a href="{B}/contact/#policies">Returns policy</a></li><li><a href="{B}/contact/#policies">Privacy policy</a></li></ul></div>
       <div><h6>Contact</h6><ul>
         <li>{ADDRESS}</li>
@@ -336,7 +336,7 @@ def card(key, tag=True):
 
 
 def more_tile():
-    return f"""      <article class="card more"><a class="plate morep" href="{B}/products/"><div><div class="mph">Every product, one page</div><div class="mps">Kids, adults and bundles, with the dose, the size and the price beside each pack.</div><div class="mgo">See the full shelf →</div></div></a>
+    return f"""      <article class="card more"><a class="plate morep" href="{B}/products/"><div><div class="mph">Every product, one page</div><div class="mps">Kids and adults, with the dose, the size and the price beside each pack.</div><div class="mgo">See the full shelf →</div></div></a>
         <div class="meta"><h3>Browse everything</h3><div class="sub">Filters, doses and prices in one grid</div>
         <div class="row"><span class="price allp">All products</span><a class="add" href="{B}/products/">Open</a></div></div></article>"""
 
@@ -376,6 +376,55 @@ def crumbs(items):
 
 
 # ---------------------------------------------------------------- pages
+STORIES = [
+    ("kids-appetite", 1, "Kids appetite", "A child who will not eat.",
+     "The plate stays full after an hour at the table, or your child eats and still loses weight. Kids Appetite Syrup brings together L-lysine, iron, zinc, vitamin B complex and omega 3 to support a healthy appetite and normal growth, in an orange taste children take."),
+    ("kids-daily-vit-sleep", 1, "Kids sleep", "Bedtime that never ends.",
+     "Broken sleep, or a hard time settling down at the end of the day. Kids Daily-Vit Sleep gives 1 mg of melatonin in an orange syrup, to help children from age 4 keep a calm, regular bedtime without a strong sedative effect."),
+    ("liprone", 2, "Kids iron", "Iron they will actually take.",
+     "The doctor asks for iron and the taste is the problem. Liprone is liposomal iron drops with vitamin C, vitamin B12 and folic acid. One millilitre a day from six months, to support healthy blood and everyday energy."),
+    ("melatonin", 1, "Adult sleep", "A head that will not switch off.",
+     "Night shifts, late screens, waking up tired. Melatonin Drops give 2 mg per ml to help your body keep a regular sleep pattern, so you wake up ready for the day."),
+    ("eye-daily-vit", 2, "Adult eyes", "Tired eyes after a screen day.",
+     "Burning, tired eyes at the end of a long day on a laptop or a phone. Eye Daily Vit puts lutein and zeaxanthin together with vitamins and minerals, to help filter blue light and keep your eyes comfortable."),
+    ("double-care", 1, "Skin", "Redness, dryness and small scrapes.",
+     "A light gel for the whole family. Double Care Skin Gel uses aloe vera, panthenol and tea tree oil to calm redness, keep skin from drying out and soothe minor scratches and superficial burns."),
+    ("selenium-daily-vit", None, "Immunity", "Steady support on busy weeks.",
+     "Short nights, long days and a cold going around the office. Selenium Daily Vit is one tablet a day with selenium, vitamins A, C and E and zinc, to support your immune system and protect your cells with antioxidants."),
+]
+
+
+def build_stories():
+    rows = []
+    for i, (key, img, stage, title, text) in enumerate(STORIES):
+        p = BY[key]
+        if img is None:
+            media = (f'<div class="smedia scene-bg packshot" style="--bg:url({B}/img/bg/bg-{key}.webp)">'
+                     f'<img src="{B}/img/{p["pk"]}" alt="{e(p["name"])} pack" loading="lazy"></div>')
+        else:
+            media = (f'<div class="smedia"><img src="{B}/img/p/{key}-{img}.webp" alt="{e(p["alts"][img])}" loading="lazy"></div>')
+        rows.append(f"""      <article class="story">
+        {media}
+        <div class="stext">
+          <div class="snum">{i + 1:02d} · {e(stage)}</div>
+          <h3>{e(title)}</h3>
+          <p>{e(text)}</p>
+          <a class="slink" href="{purl(key)}">See {e(p["name"])} <span>→</span></a>
+        </div>
+      </article>""")
+    return f"""<!-- ============ SUPPORT AT EVERY STAGE ============ -->
+<section class="sec" id="stages">
+  <div class="wrap">
+    <div class="eyebrow">Support at every stage</div>
+    <h2>Start from the problem,<br>not from the product name.</h2>
+    <p class="lead">Whatever you started from, there is a product that stands with you at the next step. Find your stage, and see the product that fits it.</p>
+    <div class="stories">
+{chr(10).join(rows)}
+    </div>
+  </div>
+</section>"""
+
+
 def build_home():
     s = (SRC / "home.html").read_text()
     s = s.replace("{{HEAD}}", head("Zoser Pharma · Dietary supplements for every stage",
@@ -384,7 +433,7 @@ def build_home():
     s = s.replace("{{MNAV}}", mnav())
     s = s.replace("{{GRID}}", "\n".join(card(k) for k in HOME_ORDER) + "\n" + more_tile())
     s = s.replace("{{FOOTER}}", footer() + "\n</body>\n</html>")
-    s = s.replace('<section class="sec onwhite">', '<section class="sec" id="bundles">')
+    s = s.replace("{{STORIES}}", build_stories())
     return s
 
 
