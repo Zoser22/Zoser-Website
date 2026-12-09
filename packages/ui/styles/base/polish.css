@@ -205,3 +205,6 @@ body {
   .header-actions .icon-button svg { width: 23px; height: 23px; }
   main { padding-top: 92px; }
 }
+
+/* Round 9b: keep the footer clear of the sticky bottom bar */
+.footer, footer { padding-bottom: 96px; }
