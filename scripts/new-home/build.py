@@ -1,0 +1,711 @@
+#!/usr/bin/env python3
+"""Builds the new-design site preview into apps/web/public/new-home/.
+
+Run from the repository root:  python3 scripts/new-home/build.py
+Every page shares one header, footer, mobile menu and cart drawer.
+The live site is not touched: everything is written under /new-home/.
+"""
+import html
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = Path(__file__).resolve().parent
+OUT = ROOT / "apps/web/public/new-home"
+B = "/new-home"
+
+PHONE = "+20 2 2274 9277"
+PHONE_TEL = "+20222749277"
+MOBILE = "+20 111 335 2056"
+MOBILE_TEL = "+201113352056"
+EMAIL = "info@zoserpharma.com"
+PRODUCT_EMAIL = "Admin@zoserpharma.com"
+ADDRESS = "93 Farid Semeka St, 4th floor, Apt 402"
+FREE_FROM = 600
+ZONES = [
+    ("Cairo & Giza", 75, ["Cairo", "Giza"]),
+    ("Giza outskirts", 80, ["Giza outskirts (6th of October, Sheikh Zayed, Hawamdeya, Badrashin)"]),
+    ("Delta & Alexandria", 100, ["Alexandria", "Qalyubia", "Sharqia", "Dakahlia", "Gharbia", "Monufia", "Beheira",
+                                 "Kafr El Sheikh", "Damietta", "Port Said", "Ismailia", "Suez"]),
+    ("Upper Egypt & far governorates", 120, ["Fayoum", "Beni Suef", "Minya", "Asyut", "Sohag", "Qena", "Luxor", "Aswan",
+                                             "Red Sea", "New Valley", "Matrouh", "North Sinai", "South Sinai"]),
+]
+
+# ---------------------------------------------------------------- products
+# Copy written from the product details on the current site (Arabic), in plain English.
+PRODUCTS = [
+    dict(
+        key="liprone", name="Liprone", sub="Liposomal iron drops · 30 ml", cat="kids", price=200,
+        pk="pk_liprone.webp", imgs=5,
+        alts=["Liprone pack, front", "Liprone pack and dropper", "Liprone pack", "Liprone with a child", "Liprone pack label"],
+        desc="Liposomal iron drops for children, with vitamin C, vitamin B12 and folic acid. "
+             "Supports the normal formation of red blood cells and haemoglobin.",
+        facts=[("Form", "Oral drops with a dropper"), ("Size", "30 ml"), ("Age", "From 6 months")],
+        benefits=[
+            ("Healthy blood", "Helps the normal formation of red blood cells and haemoglobin, which carry oxygen around the body."),
+            ("Focus and learning", "Iron supports normal brain development, attention and learning."),
+            ("Everyday energy", "Helps the body make energy, so your child feels less tired during the day."),
+            ("Better absorption", "Vitamin C helps the body take up the iron, and supports normal immune function."),
+        ],
+        ingredients=[("Liposomal iron", "supports haemoglobin formation."),
+                     ("Vitamin C", "helps the body absorb iron."),
+                     ("Vitamin B12 and folic acid", "support red blood cell formation.")],
+        use=[("From 6 months", "1 ml a day."), ("Under 6 months", "Ask your doctor for the right dose.")],
+    ),
+    dict(
+        key="kids-appetite", name="Kids Appetite Syrup", sub="Appetite and growth syrup · 125 ml", cat="kids", price=140,
+        pk="pk_kidsapp.webp", imgs=4,
+        alts=["Kids Appetite Syrup pack, front", "Kids Appetite Syrup with a child at the table", "Kids Appetite Syrup bottle and pack",
+              "Kids Appetite Syrup ingredients"],
+        variants=[("125 ml", 140, "kids-appetite"), ("250 ml", 200, "kids-appetite-250")],
+        desc="Orange-flavoured syrup for children with L-lysine, vitamin B complex, iron, zinc and omega 3 fish oil. "
+             "Supports a healthy appetite and normal growth.",
+        facts=[("Form", "Syrup, orange flavour"), ("Size", "125 ml or 250 ml"), ("Age", "4 to 17 years")],
+        benefits=[
+            ("A healthy appetite", "Helps children who fill up fast or pick at their food come back to their meals."),
+            ("Energy to play", "Iron and vitamin B complex help the body make energy and reduce tiredness."),
+            ("Focus and growth", "Omega 3 and L-lysine help the body build protein and support focus at school."),
+            ("A taste they take", "Zinc supports the immune system, and the orange flavour makes the daily dose easy."),
+        ],
+        ingredients=[("L-lysine", ""), ("Zinc", ""), ("Iron", ""), ("Vitamin B complex", ""), ("Fish oil (omega 3)", "")],
+        use=[("When", "Once a day, half an hour before a meal."), ("Age 4 to 11", "5 ml."), ("Age 12 to 17", "10 ml.")],
+    ),
+    dict(
+        key="kids-daily-vit-sleep", name="Kids Daily-Vit Sleep", sub="Gentle sleep syrup · 60 ml", cat="kids", price=110,
+        pk="pk_kidssleep.webp", imgs=4,
+        alts=["Kids Daily-Vit Sleep pack, front", "Kids Daily-Vit Sleep at bedtime", "Kids Daily-Vit Sleep pack at night",
+              "Kids Daily-Vit Sleep pack"],
+        desc="Orange-flavoured syrup with 1 mg melatonin for children aged 4 and over. "
+             "Helps settle a regular sleep routine, without a strong sedative effect.",
+        facts=[("Form", "Syrup, orange flavour"), ("Size", "60 ml"), ("Age", "From 4 years")],
+        benefits=[
+            ("A regular bedtime", "Helps your child relax and keep a calm, regular sleep routine at night."),
+            ("Made for children", "No alcohol, no gluten, no artificial colours and no preservatives."),
+            ("Orange flavour", "A taste children like, so the dose before bed is not a fight."),
+        ],
+        ingredients=[("Melatonin 1 mg", "a natural hormone that helps set the body clock."),
+                     ("Flavour", "orange, with a sweetener.")],
+        use=[("Age 4 to 5", "4 ml, 30 minutes before bed."), ("Age 6 to 12", "8 ml, 30 minutes before bed.")],
+    ),
+    dict(
+        key="melatonin", name="Melatonin Drops", sub="Melatonin drops · 30 ml", cat="adults", price=180,
+        pk="pk_melatonin.webp", imgs=5,
+        alts=["Melatonin Drops pack, front", "Melatonin Drops at bedtime", "Melatonin Drops pack and bottle",
+              "Melatonin Drops on a bedside table", "Melatonin Drops pack label"],
+        desc="Melatonin drops, 2 mg per ml, with an orange flavour. "
+             "Helps the body keep a regular sleep pattern, so you wake up ready for the day.",
+        facts=[("Form", "Oral drops, orange flavour"), ("Size", "30 ml"), ("Strength", "2 mg per ml")],
+        benefits=[
+            ("A regular sleep pattern", "Helps the body get ready for sleep, useful when bedtime keeps moving or after night shifts."),
+            ("Wake up fresh", "Better night sleep, so you start the day alert instead of sluggish."),
+            ("Liquid drops", "Drops are taken up quickly, and you can measure the dose exactly."),
+            ("Orange flavour", "A light taste that is easy to take every night."),
+        ],
+        ingredients=[("Melatonin", "2 mg per 1 ml."), ("Flavour", "orange.")],
+        use=[("Dose", "1 to 2 ml, half an hour before bed, as written on the pack or as your doctor advises.")],
+    ),
+    dict(
+        key="eye-daily-vit", name="Eye Daily Vit", sub="Eye support capsules · 30 caps", cat="adults", price=200,
+        pk="pk_eye.webp", imgs=4,
+        alts=["Eye Daily Vit pack, front", "Eye Daily Vit pack", "Eye Daily Vit pack and eye", "Eye Daily Vit pack label"],
+        desc="A 2 in 1 capsule with lutein and zeaxanthin, plus vitamins, minerals and antioxidants. "
+             "Made for long days in front of a screen.",
+        facts=[("Form", "Capsules"), ("Size", "30 capsules"), ("For", "Adults")],
+        benefits=[
+            ("Screens and blue light", "Lutein and zeaxanthin collect in the centre of the eye and work as a natural filter for blue light."),
+            ("Comfortable eyes", "Helps keep your eyes comfortable and your vision clear after long working hours."),
+            ("Antioxidant support", "Vitamins, minerals and antioxidants help protect eye cells from daily strain."),
+            ("2 in 1", "Eye support and a daily multivitamin in one capsule."),
+        ],
+        ingredients=[("Lutein and zeaxanthin", "nutrients found in the centre of the eye."),
+                     ("Multivitamins and minerals", "with antioxidants, for the eyes and the body.")],
+        use=[("Dose", "As written on the pack, or as your doctor advises."),
+             ("Good for", "People who spend long hours on a computer or phone, or whose eyes feel tired or blurry after work.")],
+    ),
+    dict(
+        key="double-care", name="Double Care Skin Gel", sub="Soothing skin gel · 50 g", cat="adults", price=120,
+        pk="pk_doublecare.webp", imgs=4,
+        alts=["Double Care Skin Gel pack, front", "Double Care Skin Gel being applied", "Double Care Skin Gel for the family",
+              "Double Care Skin Gel tube and pack"],
+        desc="A light skin gel with aloe vera, panthenol and tea tree oil. "
+             "Soothes redness, keeps skin from drying out and calms minor scratches and superficial burns.",
+        facts=[("Form", "Skin gel, for external use"), ("Size", "50 g tube"), ("For", "The whole family")],
+        benefits=[
+            ("Calms redness", "Aloe vera gel soothes the skin and calms redness from the first use."),
+            ("Minor scratches and burns", "A light formula that calms the skin and supports recovery."),
+            ("Moisture", "Panthenol, rosehip oil and vitamins A and E keep skin from drying out."),
+            ("Clean skin", "Tea tree oil and grapefruit seed extract help keep skin clean, in a tube that fits in a bag."),
+        ],
+        ingredients=[("Aloe vera gel", ""), ("Panthenol", ""), ("Tea tree oil", ""), ("Rosehip oil", ""),
+                     ("Grapefruit seed extract", ""), ("Vitamins E and A", "")],
+        use=[("How", "Spread a small amount gently on the area when needed. For external use only."),
+             ("Storage", "Keep in a dry place below 30°C, away from children and open flames.")],
+    ),
+    dict(
+        key="selenium-daily-vit", name="Selenium Daily Vit", sub="Immune support tablets · 30 tabs", cat="adults", price=155,
+        pk="pk_selenium.webp", imgs=2,
+        alts=["Selenium Daily Vit pack", "Selenium Daily Vit pack, front"],
+        desc="One tablet a day with 200 mcg selenium, vitamins A, C and E, and zinc. "
+             "Supports the immune system and protects cells with antioxidants.",
+        facts=[("Form", "Tablets"), ("Size", "30 tablets"), ("Dose", "1 a day")],
+        benefits=[
+            ("Immune support", "A complete formula that supports the body's natural defences every day."),
+            ("Antioxidant protection", "Selenium with vitamins A, C and E helps protect cells from oxidative stress."),
+            ("Thyroid and energy", "Selenium supports normal thyroid function and energy production."),
+            ("Daily balance", "Zinc and core vitamins help keep the body in balance."),
+        ],
+        ingredients=[("Selenium", "200 mcg."), ("Vitamins A, C and E", "antioxidants."), ("Zinc", "for immune support.")],
+        use=[("Dose", "1 tablet a day, or as your doctor advises.")],
+    ),
+]
+BY = {p["key"]: p for p in PRODUCTS}
+HOME_ORDER = ["liprone", "kids-appetite", "kids-daily-vit-sleep", "melatonin", "eye-daily-vit", "double-care"]
+ALL_ORDER = HOME_ORDER + ["selenium-daily-vit"]
+CATS = {
+    "kids": dict(label="Kids", title="The kids' shelf", h="Better appetite, calmer sleep, <em>the right iron.</em>",
+                 lead="Flavours children actually take, in doses written for their age. Every dose is printed on the pack."),
+    "adults": dict(label="Adults", title="The adults' shelf", h="Sleep, eyes, skin and <em>everyday immune support.</em>",
+                   lead="For the end of a long day, and the morning after a short night."),
+}
+
+
+def e(s):
+    return html.escape(s, quote=True)
+
+
+def purl(key):
+    return f"{B}/products/{key}/"
+
+
+# ---------------------------------------------------------------- shared parts
+def head(title, desc):
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{B}/img/pk_liprone.webp">
+<link rel="icon" href="/assets/brand/logos/zoser-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{B}/styles.css">
+</head>"""
+
+
+def mega_row(key):
+    p = BY[key]
+    return (f'<a class="mrow" href="{purl(key)}"><span class="mth"><img src="{B}/img/{p["pk"]}" alt=""></span>'
+            f'<span><b>{e(p["name"])}</b><small>{e(p["sub"])}</small></span></a>')
+
+
+def topbar(home=False):
+    cls = "hnav" if home else "hnav solid"
+    kids = "\n              ".join(mega_row(k) for k in ALL_ORDER if BY[k]["cat"] == "kids")
+    adults = "\n              ".join(mega_row(k) for k in ALL_ORDER if BY[k]["cat"] == "adults")
+    ticker = """  <div class="ticker" aria-hidden="true"><div class="track">
+    <span>Delivery to all governorates<b></b></span>
+    <span>Free pharmacist consultation with every order<b></b></span>
+    <span>Genuine Zoser Pharma products<b></b></span>
+    <span>Cash on delivery<b></b></span>
+  </div></div>"""
+    nav = f"""  <header class="{cls}" id="nav">
+    <a class="hbrand" href="{B}/" aria-label="Zoser Pharma home"><i></i>ZOSER PHARMA</a>
+    <nav class="hmenu" aria-label="Main">
+      <a href="{B}/">Home</a>
+      <div class="hasmega">
+        <a href="{B}/products/" class="megatrigger" aria-haspopup="true" aria-expanded="false" aria-controls="mega">Products</a>
+        <div class="mega" id="mega">
+          <div class="mcols">
+            <div>
+              <div class="mk">Kids</div>
+              {kids}
+            </div>
+            <div>
+              <div class="mk">Adults</div>
+              {adults}
+            </div>
+          </div>
+          <a class="mall" href="{B}/products/">See all products →</a>
+        </div>
+      </div>
+      <a href="{B}/kids/">Kids</a>
+      <a href="{B}/adults/">Adults</a>
+      <a href="{B}/about/">About</a>
+      <a href="{B}/contact/">Contact</a>
+    </nav>
+    <div class="hright">
+      <a class="hsearch" href="{B}/products/" aria-label="Browse all products"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></a>
+      <button class="hcart" type="button" data-open-cart aria-label="cart, 0 items"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="cartn">0</span></button>
+      <a class="hbtn" href="{B}/products/">Shop now</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+    </div>
+  </header>"""
+    if home:
+        return ticker + "\n\n" + nav
+    return ticker + "\n" + nav
+
+
+def mnav():
+    return f"""<div class="mnav" id="mnav" hidden>
+  <div class="mnav-top">
+    <a class="hbrand" href="{B}/"><i></i>ZOSER PHARMA</a>
+    <button class="mclose" type="button" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="mnav-links" aria-label="Mobile">
+    <a href="{B}/">Home</a>
+    <a href="{B}/products/">All products</a>
+    <a href="{B}/kids/">Kids</a>
+    <a href="{B}/adults/">Adults</a>
+    <a href="{B}/about/">About</a>
+    <a href="{B}/contact/">Contact</a>
+  </nav>
+  <div class="mnav-foot">
+    <button class="mcart" type="button" data-open-cart><span>Cart · <span class="cartn">0</span> items</span></button>
+    <a class="btn" href="{B}/products/">Shop now</a>
+  </div>
+</div>"""
+
+
+SOCIAL = [
+    ("Facebook", "https://www.facebook.com/share/1Dyb4uSfuh/"),
+    ("Instagram", "https://www.instagram.com/zoserpharma"),
+    ("TikTok", "https://www.tiktok.com/@zoser.pharma"),
+    ("LinkedIn", "https://www.linkedin.com/company/zoser-pharma/"),
+]
+
+
+def footer():
+    soc = "".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIAL)
+    return f"""<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrandcol">
+        <div class="fbrand"><i></i>ZOSER PHARMA</div>
+        <div class="fp1">Dietary supplements for kids and adults, made in Egypt. Clear doses, printed on every pack.</div>
+        <div class="fsoc">{soc}</div>
+      </div>
+      <div><h6>Shop</h6><ul><li><a href="{B}/products/">All products</a></li><li><a href="{B}/kids/">Kids</a></li><li><a href="{B}/adults/">Adults</a></li><li><a href="{B}/#bundles">Bundles</a></li></ul></div>
+      <div><h6>Company</h6><ul><li><a href="{B}/about/">About Zoser</a></li><li><a href="{B}/contact/">Contact</a></li><li><a href="{B}/contact/#policies">Returns policy</a></li><li><a href="{B}/contact/#policies">Privacy policy</a></li></ul></div>
+      <div><h6>Contact</h6><ul>
+        <li>{ADDRESS}</li>
+        <li><a href="tel:{PHONE_TEL}">{PHONE}</a></li>
+        <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+        <li>Cash on delivery · all governorates</li></ul></div>
+    </div>
+    <div class="fbot">
+      <div>© Zoser Pharma for Pharmaceutical Industries 2026</div>
+      <div class="r"><a href="{B}/contact/#policies">Returns</a><a href="{B}/contact/#policies">Privacy</a><a href="{B}/contact/#policies">Delivery</a></div>
+    </div>
+  </div>
+</footer>
+
+<div class="drawer-scrim" data-close-cart hidden></div>
+<aside class="drawer" id="cart" aria-label="Your cart" aria-hidden="true">
+  <div class="dhead"><h2>Your cart</h2><button type="button" class="dclose" data-close-cart aria-label="Close cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dfree" id="dfree"></div>
+  <div class="dlist" id="dlist"></div>
+  <div class="dfoot">
+    <div class="drow"><span>Subtotal</span><b id="dsub">0 EGP</b></div>
+    <p class="dnote">Delivery is worked out at checkout. Free from {FREE_FROM} EGP. You pay cash on delivery.</p>
+    <a class="btn dgo" href="{B}/checkout/">Checkout</a>
+    <button type="button" class="dcont" data-close-cart>Continue shopping</button>
+  </div>
+</aside>
+
+<script src="{B}/catalog.js"></script>
+<script src="{B}/site.js" defer></script>"""
+
+
+def page(title, desc, body, cls=""):
+    return (head(title, desc) + f'\n<body class="{cls}">\n' + topbar() + "\n" + mnav() +
+            '\n<main id="main">\n' + body + "\n</main>\n\n" + footer() + "\n</body>\n</html>\n")
+
+
+def card(key, tag=True):
+    p = BY[key]
+    t = f'<span class="tag">{"Kids" if p["cat"] == "kids" else "Adults"}</span>' if tag else ""
+    return f"""      <article class="card" data-cat="{p["cat"]}"><a class="plate" href="{purl(key)}">{t}<img src="{B}/img/{p["pk"]}" alt="{e(p["name"])} pack" loading="lazy"></a>
+        <div class="meta"><h3><a href="{purl(key)}">{e(p["name"])}</a></h3><div class="sub">{e(p["sub"])}</div>
+        <div class="row"><span class="price">{p["price"]}<i>EGP</i></span><button type="button" class="add" data-add="{key}" aria-label="Add {e(p["name"])} to cart"><span class="l">Add to cart</span><span class="s">Add</span></button></div></div></article>"""
+
+
+def more_tile():
+    return f"""      <article class="card more"><a class="plate morep" href="{B}/products/"><div><div class="mph">Every product, one page</div><div class="mps">Kids, adults and bundles, with the dose, the size and the price beside each pack.</div><div class="mgo">See the full shelf →</div></div></a>
+        <div class="meta"><h3>Browse everything</h3><div class="sub">Filters, doses and prices in one grid</div>
+        <div class="row"><span class="price allp">All products</span><a class="add" href="{B}/products/">Open</a></div></div></article>"""
+
+
+def filters():
+    return """      <div class="filters" role="group" aria-label="Filter products">
+        <button type="button" class="fp on" data-f="all" aria-pressed="true">All</button>
+        <button type="button" class="fp" data-f="kids" aria-pressed="false">Kids</button>
+        <button type="button" class="fp" data-f="adults" aria-pressed="false">Adults</button>
+      </div>"""
+
+
+def trust_strip(title="Simple to order, easy to ask."):
+    return f"""<section class="sec wash">
+  <div class="wrap">
+    <div class="eyebrow">Ordering and delivery</div>
+    <h2>{title}</h2>
+    <div class="trust">
+      <div class="ti"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg></div>
+        <div><h5>Delivery to all governorates</h5><p>We ship across Egypt, to the address you give at checkout.</p></div></div>
+      <div class="ti"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M2.5 10h19"/></svg></div>
+        <div><h5>Cash on delivery</h5><p>Pay the courier when the order arrives. No card needed.</p></div></div>
+      <div class="ti"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 4v6c0 4-3 6.5-7 8-4-1.5-7-4-7-8V7z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg></div>
+        <div><h5>Free pharmacist consultation</h5><p>Ask about the dose before you order, on WhatsApp or by phone.</p></div></div>
+      <div class="ti"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M8 10h8M8 14h5"/></svg></div>
+        <div><h5>Genuine Zoser products</h5><p>Made and packed by Zoser Pharma, not bought from a reseller.</p></div></div>
+    </div>
+  </div>
+</section>"""
+
+
+def crumbs(items):
+    parts = []
+    for label, href in items:
+        parts.append(f'<a href="{href}">{e(label)}</a>' if href else f'<span aria-current="page">{e(label)}</span>')
+    return '<nav class="crumbs" aria-label="Breadcrumb">' + '<span class="sep">/</span>'.join(parts) + "</nav>"
+
+
+# ---------------------------------------------------------------- pages
+def build_home():
+    s = (SRC / "home.html").read_text()
+    s = s.replace("{{HEAD}}", head("Zoser Pharma · Dietary supplements for every stage",
+                                   "Dietary supplements for kids and adults, made in Egypt. Clear doses, printed on every pack."))
+    s = s.replace("{{TOPBAR}}", topbar(home=True))
+    s = s.replace("{{MNAV}}", mnav())
+    s = s.replace("{{GRID}}", "\n".join(card(k) for k in HOME_ORDER) + "\n" + more_tile())
+    s = s.replace("{{FOOTER}}", footer() + "\n</body>\n</html>")
+    s = s.replace('<section class="sec onwhite">', '<section class="sec" id="bundles">')
+    return s
+
+
+def build_listing():
+    grid = "\n".join(card(k) for k in ALL_ORDER)
+    body = f"""<section class="phead wash">
+  <div class="wrap">
+    {crumbs([("Home", B + "/"), ("All products", None)])}
+    <div class="head">
+      <div>
+        <div class="eyebrow">Our products</div>
+        <h1 class="ph1">Every product, <em>one shelf.</em></h1>
+        <p class="lead">Kids and adults, with the dose, the size and the price beside each pack. Tap a pack to read the ingredients and how to use it.</p>
+      </div>
+{filters()}
+    </div>
+  </div>
+</section>
+<section class="sec tight">
+  <div class="wrap">
+    <div class="grid">
+{grid}
+    </div>
+    <div class="note">Prices and pack sizes as listed on the current site.</div>
+  </div>
+</section>
+{trust_strip()}"""
+    return page("All products · Zoser Pharma", "Every Zoser Pharma supplement for kids and adults, with doses and prices.", body)
+
+
+def build_category(cat):
+    c = CATS[cat]
+    other = "adults" if cat == "kids" else "kids"
+    keys = [k for k in ALL_ORDER if BY[k]["cat"] == cat]
+    packs = "".join(f'<img src="{B}/img/{BY[k]["pk"]}" alt="">' for k in keys[:3])
+    grid = "\n".join(card(k, tag=False) for k in keys)
+    body = f"""<section class="phead cathead {cat}">
+  <div class="wrap">
+    {crumbs([("Home", B + "/"), ("All products", B + "/products/"), (c["label"], None)])}
+    <div class="catrow">
+      <div>
+        <div class="eyebrow">{c["title"]}</div>
+        <h1 class="ph1">{c["h"]}</h1>
+        <p class="lead">{c["lead"]}</p>
+      </div>
+      <div class="catpacks" aria-hidden="true">{packs}</div>
+    </div>
+  </div>
+</section>
+<section class="sec tight">
+  <div class="wrap">
+    <div class="grid">
+{grid}
+    </div>
+    <p class="othercat">Looking for the {"adults'" if other == "adults" else "kids'"} shelf? <a class="tlink" href="{B}/{other}/">Shop {CATS[other]["label"].lower()} products</a></p>
+  </div>
+</section>
+{trust_strip()}"""
+    return page(f'{c["label"]} · Zoser Pharma', c["lead"], body)
+
+
+def acc(title, inner, open_=False):
+    o = " open" if open_ else ""
+    return f"""        <details class="acc"{o}>
+          <summary>{title}<span class="pm" aria-hidden="true"></span></summary>
+          <div class="accb">{inner}</div>
+        </details>"""
+
+
+def build_product(key):
+    p = BY[key]
+    n = p["imgs"]
+    imgs = [f"{B}/img/p/{key}-{i}.webp" for i in range(n)]
+    main = f'<div class="gmain"><img id="gimg" src="{imgs[0]}" alt="{e(p["alts"][0])}"></div>'
+    thumbs = "".join(
+        f'<button type="button" class="gth{" on" if i == 0 else ""}" data-src="{src}" data-alt="{e(p["alts"][i])}" aria-label="Show image {i + 1}"><img src="{src}" alt="" loading="lazy"></button>'
+        for i, src in enumerate(imgs))
+    facts = "".join(f"<li><b>{e(a)}</b><span>{e(b)}</span></li>" for a, b in p["facts"])
+    if p.get("variants"):
+        opts = "".join(
+            f'<button type="button" class="vopt{" on" if i == 0 else ""}" data-id="{vid}" data-price="{price}" aria-pressed="{"true" if i == 0 else "false"}">{e(lbl)}<small>{price} EGP</small></button>'
+            for i, (lbl, price, vid) in enumerate(p["variants"]))
+        variants = f'<div class="vlabel">Size</div><div class="vopts" role="group" aria-label="Size">{opts}</div>'
+    else:
+        variants = ""
+    ben = "<ul class=\"blist\">" + "".join(f"<li><b>{e(a)}</b><span>{e(b)}</span></li>" for a, b in p["benefits"]) + "</ul>"
+    ing = "<ul class=\"ilist\">" + "".join(
+        f"<li><b>{e(a)}</b>{(' <span>' + e(b) + '</span>') if b else ''}</li>" for a, b in p["ingredients"]) + "</ul>"
+    use = "<ul class=\"ulist\">" + "".join(f"<li><b>{e(a)}</b><span>{e(b)}</span></li>" for a, b in p["use"]) + "</ul>"
+    use += '<p class="caution">A dietary supplement, not a medicine. Do not take more than the dose on the pack. Ask your doctor or pharmacist if you are pregnant, breastfeeding or taking other medicines.</p>'
+    deliv = (f"<p>We deliver to every governorate. Delivery is 75 to 120 EGP depending on where you live, and free on orders from {FREE_FROM} EGP. "
+             "You pay the courier in cash when the order arrives.</p>"
+             f'<p>Questions about the dose? Call us on <a href="tel:{PHONE_TEL}">{PHONE}</a> before you order.</p>')
+    cat_label = "Kids" if p["cat"] == "kids" else "Adults"
+    cat_url = f"{B}/{p['cat']}/"
+    same = [k for k in ALL_ORDER if k != key and BY[k]["cat"] == p["cat"]]
+    rest = [k for k in ALL_ORDER if k != key and BY[k]["cat"] != p["cat"]]
+    related = (same + rest)[:4]
+    rel = "\n".join(card(k) for k in related)
+    body = f"""<section class="pdp">
+  <div class="wrap">
+    {crumbs([("Home", B + "/"), (cat_label, cat_url), (p["name"], None)])}
+    <div class="pgrid">
+      <div class="gallery">
+        {main}
+        <div class="gthumbs">{thumbs}</div>
+      </div>
+      <div class="pinfo">
+        <a class="pcat" href="{cat_url}">{cat_label}</a>
+        <h1>{e(p["name"])}</h1>
+        <p class="psub">{e(p["sub"])}</p>
+        <div class="pprice"><span id="pprice">{p["price"]}</span><i>EGP</i></div>
+        <p class="pdesc">{e(p["desc"])}</p>
+        <ul class="pfacts">{facts}</ul>
+        {variants}
+        <div class="buy">
+          <div class="qty" role="group" aria-label="Quantity">
+            <button type="button" class="qminus" aria-label="One less">−</button>
+            <input type="number" id="qty" value="1" min="1" max="20" inputmode="numeric" aria-label="Quantity">
+            <button type="button" class="qplus" aria-label="One more">+</button>
+          </div>
+          <button type="button" class="btn addbig" id="addbig" data-id="{key}">Add to cart</button>
+        </div>
+        <ul class="ptrust">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>Delivery to all governorates, free from {FREE_FROM} EGP</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M2.5 10h19"/></svg>Cash on delivery</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 4v6c0 4-3 6.5-7 8-4-1.5-7-4-7-8V7z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>Genuine Zoser Pharma product</li>
+        </ul>
+        <div class="accs">
+{acc("Benefits", ben, True)}
+{acc("Ingredients", ing)}
+{acc("How to use", use)}
+{acc("Delivery and payment", deliv)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec wash">
+  <div class="wrap">
+    <div class="eyebrow">You may also like</div>
+    <h2>More from the shelf.</h2>
+    <div class="grid rel">
+{rel}
+    </div>
+  </div>
+</section>
+<div class="stickybuy" id="stickybuy" aria-hidden="true">
+  <div><b>{e(p["name"])}</b><span><span id="sprice">{p["price"]}</span> EGP</span></div>
+  <button type="button" class="btn" id="stickyadd" tabindex="-1">Add to cart</button>
+</div>"""
+    return page(f'{p["name"]} · Zoser Pharma', p["desc"], body, cls="has-sticky")
+
+
+def build_about():
+    body = f"""<section class="phead wash">
+  <div class="wrap">
+    {crumbs([("Home", B + "/"), ("About Zoser", None)])}
+    <div class="eyebrow">About Zoser</div>
+    <h1 class="ph1">Made in Egypt, <em>for everyday stages.</em></h1>
+    <p class="lead">Zoser Pharma for Pharmaceutical Industries makes dietary supplements for children, and for the adults looking after them.</p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap about">
+    <div>
+      <div class="eyebrow">Who we are</div>
+      <h2>Clear doses,<br>printed on every pack.</h2>
+      <p>Zoser Pharma for Pharmaceutical Industries makes dietary supplements for the two shelves most Egyptian homes actually shop: children, and the adults looking after them.</p>
+      <p>The dose and the ingredients are printed on every pack, in the same place and the same size, so you can compare one product with the next without a magnifying glass. If a question is not answered on the pack, a pharmacist answers it before you order.</p>
+      <p class="alink"><a class="tlink" href="tel:{PHONE_TEL}">Talk to a pharmacist</a></p>
+    </div>
+    <div class="acard">
+      <div class="k">Company</div>
+      <h4>Zoser Pharma for Pharmaceutical Industries</h4>
+      <ul>
+        <li><b>Address</b><span>{ADDRESS}</span></li>
+        <li><b>Phone</b><span><a href="tel:{PHONE_TEL}">{PHONE}</a></span></li>
+        <li><b>Email</b><span><a href="mailto:{EMAIL}">{EMAIL}</a></span></li>
+        <li><b>Delivery</b><span>Cash on delivery, to all governorates</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="sec wash">
+  <div class="wrap">
+    <div class="eyebrow">What we make</div>
+    <h2>Two shelves. <em>One for them, one for you.</em></h2>
+    <div class="cats">
+      <a class="cat kids" href="{B}/kids/">
+        <div class="txt"><div class="k">Kids</div><h3>Better appetite, calmer sleep, the right iron.</h3>
+          <p>Flavours children actually take, in doses written for their age.</p><span class="go">Shop kids products <span>→</span></span></div>
+        <div class="packs"><img class="c-liprone" src="{B}/img/pk_liprone.webp" alt=""><img class="c-kidssleep" src="{B}/img/pk_kidssleep.webp" alt=""><img class="c-kidsapp" src="{B}/img/pk_kidsapp.webp" alt=""></div>
+      </a>
+      <a class="cat adults" href="{B}/adults/">
+        <div class="txt"><div class="k">Adults</div><h3>Sleep, eyes, skin and everyday immune support.</h3>
+          <p>For the end of a long day, and the morning after a short night.</p><span class="go">Shop adult products <span>→</span></span></div>
+        <div class="packs"><img class="c-eye" src="{B}/img/pk_eye.webp" alt=""><img class="c-melatonin" src="{B}/img/pk_melatonin.webp" alt=""></div>
+      </a>
+    </div>
+  </div>
+</section>"""
+    return page("About Zoser · Zoser Pharma", "Zoser Pharma makes dietary supplements for kids and adults in Egypt.", body)
+
+
+def build_contact():
+    body = f"""<section class="phead wash">
+  <div class="wrap">
+    {crumbs([("Home", B + "/"), ("Contact", None)])}
+    <div class="eyebrow">Contact</div>
+    <h1 class="ph1">Ask before you order. <em>We answer.</em></h1>
+    <p class="lead">A question about a dose, an order or a delivery? Call, email or send us a message, and we get back to you.</p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap contact">
+    <div class="ccards">
+      <div class="ccard"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></div>
+        <h5>Phone</h5><p>Questions about a dose or an order.</p><a href="tel:{PHONE_TEL}">{PHONE}</a><a href="tel:{MOBILE_TEL}">{MOBILE}</a></div>
+      <div class="ccard"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <h5>General enquiries</h5><p>Orders, delivery, distribution and partnerships.</p><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+      <div class="ccard"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 4v6c0 4-3 6.5-7 8-4-1.5-7-4-7-8V7z"/><path d="M12 8v5M12 16h.01"/></svg></div>
+        <h5>Product questions</h5><p>A question about a product, or to report a side effect.</p><a href="mailto:{PRODUCT_EMAIL}">{PRODUCT_EMAIL}</a></div>
+      <div class="ccard"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <h5>Head office</h5><p>{ADDRESS}, Egypt</p></div>
+    </div>
+    <form class="cform" id="cform" action="mailto:{EMAIL}" method="post" enctype="text/plain">
+      <h3>Send us a message</h3>
+      <div class="frow"><label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Phone<input name="phone" type="tel" required autocomplete="tel" inputmode="tel"></label></div>
+      <label>Subject<select name="subject"><option>A question about a product</option><option>An order or a delivery</option><option>Something else</option></select></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn" type="submit">Send message</button>
+      <p class="fhint">This opens your email app with the message ready to send.</p>
+    </form>
+  </div>
+</section>
+<section class="sec wash" id="policies">
+  <div class="wrap">
+    <div class="eyebrow">Policies</div>
+    <h2>Returns, privacy and delivery.</h2>
+    <p class="lead">The full returns, privacy and delivery policies go here once the text is approved. Until then, call or email us and we answer any question about an order.</p>
+  </div>
+</section>"""
+    return page("Contact · Zoser Pharma", "Call, email or message Zoser Pharma.", body)
+
+
+def build_checkout():
+    opts = []
+    for label, fee, govs in ZONES:
+        opts.append(f'<optgroup label="{e(label)} · {fee} EGP">' +
+                    "".join(f'<option value="{e(g)}" data-fee="{fee}">{e(g)}</option>' for g in govs) + "</optgroup>")
+    body = f"""<section class="phead wash slim">
+  <div class="wrap">
+    {crumbs([("Home", B + "/"), ("Checkout", None)])}
+    <h1 class="ph1">Checkout</h1>
+  </div>
+</section>
+<section class="sec tight">
+  <div class="wrap co">
+    <form class="coform" id="coform" novalidate>
+      <h3>Delivery details</h3>
+      <div class="frow"><label>Full name<input name="name" required autocomplete="name"></label>
+      <label>Phone<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9+ ]{{10,15}}"></label></div>
+      <label>Governorate<select name="gov" id="gov" required><option value="">Choose your governorate</option>{"".join(opts)}</select></label>
+      <label>Address<input name="address" required autocomplete="street-address" placeholder="Street, building, floor, apartment"></label>
+      <label>Notes for the courier (optional)<textarea name="notes" rows="3"></textarea></label>
+      <h3>Payment</h3>
+      <div class="paybox"><span class="radio on"></span><div><b>Cash on delivery</b><small>Pay the courier in cash when the order arrives.</small></div></div>
+      <button class="btn cobtn" type="submit">Place order</button>
+      <p class="fhint err" id="coerr" hidden role="alert"></p>
+    </form>
+    <aside class="cosum">
+      <h3>Your order</h3>
+      <div id="colist"></div>
+      <div class="drow"><span>Subtotal</span><b id="cosub">0 EGP</b></div>
+      <div class="drow"><span>Delivery</span><b id="codel">Choose a governorate</b></div>
+      <div class="drow total"><span>Total</span><b id="cotot">0 EGP</b></div>
+      <p class="dnote">Free delivery on orders from {FREE_FROM} EGP.</p>
+    </aside>
+    <div class="codone" id="codone" hidden>
+      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>Thank you. Your order is in.</h2>
+      <p>We call you to confirm before we ship. <b>This is a design preview, so the order was not sent anywhere.</b></p>
+      <a class="btn" href="{B}/products/">Back to the shop</a>
+    </div>
+  </div>
+</section>"""
+    return page("Checkout · Zoser Pharma", "Checkout", body, cls="checkout")
+
+
+def catalog_js():
+    items = {}
+    for p in PRODUCTS:
+        base = dict(name=p["name"], sub=p["sub"], price=p["price"], img=f'{B}/img/{p["pk"]}', url=purl(p["key"]))
+        items[p["key"]] = base
+        for lbl, price, vid in p.get("variants", []):
+            if vid != p["key"]:
+                items[vid] = dict(base, price=price, sub=f'{p["sub"].split(" · ")[0]} · {lbl}')
+    return "window.ZP=" + json.dumps(dict(items=items, freeFrom=FREE_FROM), ensure_ascii=False) + ";\n"
+
+
+def write(rel, text):
+    path = OUT / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+
+
+def main():
+    write("index.html", build_home())
+    write("products/index.html", build_listing())
+    for cat in CATS:
+        write(f"{cat}/index.html", build_category(cat))
+    for p in PRODUCTS:
+        write(f'products/{p["key"]}/index.html', build_product(p["key"]))
+    write("about/index.html", build_about())
+    write("contact/index.html", build_contact())
+    write("checkout/index.html", build_checkout())
+    write("catalog.js", catalog_js())
+    print("built", OUT)
+
+
+if __name__ == "__main__":
+    main()
