@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "liprone-drops-30ml",
+    "name": "LIPRONE DROPS 30ml",
+    "source": "https://www.zoserpharma.com/product-page/liprone-drops-30ml",
+    "description": "مكمل غذائي للأطفال بعبوة 30 مل (قطارة) للتغلب على نقص الحديد ودعم التكوين الطبيعي لخلايا الدم الحمراء والهيموجلوبين. يجمع بين الحديد الليبوزومال، فيتامين C، فيتامين B12، وحمض الفوليك.",
+    "listedPrice": {
+      "amount": 200,
+      "currency": "EGP"
+    },
+    "gallery": [
+      {
+        "path": "/assets/products/liprone/gallery/liprone.webp",
+        "source": "",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "path": "/assets/products/liprone/box/front.jpg",
+        "source": "",
+        "width": 1024,
+        "height": 1024
+      }
+    ],
+    "categories": [
+      "kids-vitamins"
+    ]
+  }
+]

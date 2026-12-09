@@ -1,0 +1,120 @@
+.hero {
+  padding-top: 36px;
+}
+.hero-top,
+.section-heading,
+.about-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.hero-top {
+  margin-bottom: 22px;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--deep);
+  font-size: 11px;
+  font-weight: 720;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+.eyebrow span {
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  background: var(--orange);
+}
+h1,
+h2,
+h3 {
+  line-height: 1.13;
+  letter-spacing: -0.045em;
+}
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: var(--track-display);
+  line-height: 1.12;
+}
+h1 {
+  font-size: clamp(40px, 4.1vw, 66px);
+  font-weight: 650;
+}
+h1 em {
+  font-style: normal;
+  color: var(--deep);
+}
+h2 {
+  font-size: clamp(28px, 3vw, 43px);
+  font-weight: 630;
+}
+.hero-intro {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 290px;
+  padding-bottom: 4px;
+  line-height: 1.65;
+}
+.banner {
+  display: block;
+  background: #fff3e2;
+  border-radius: var(--radius) var(--radius) 0 0;
+  overflow: hidden;
+}
+.banner img {
+  width: 100%;
+  height: auto;
+}
+.campaign-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #f0d8c3;
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 15px 23px;
+  background: var(--wash);
+}
+.offer-symbol {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  background: #ffe3cb;
+  border-radius: 50%;
+  color: var(--deep);
+}
+.campaign-strip strong,
+.campaign-strip small {
+  display: block;
+}
+.campaign-strip strong {
+  font-size: 16px;
+}
+.campaign-strip small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.campaign-strip .button {
+  margin-left: auto;
+}
+.section {
+  padding-top: 64px;
+}
+.section-heading {
+  margin-bottom: 26px;
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--deep);
+}

@@ -1,0 +1,36 @@
+footer {
+  background: var(--wash);
+  color: var(--ink);
+  border-top: 4px solid var(--orange);
+}
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.2fr 0.7fr 0.7fr 1.3fr;
+  gap: 25px;
+  padding-block: 48px 35px;
+}
+.footer-main h2 {
+  color: var(--orange);
+  font-size: 14px;
+  letter-spacing: 0;
+  margin: 5px 0 12px;
+}
+.footer-main a:not(:has(.logo)),
+.footer-main p {
+  display: block;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.footer-main a:not(:has(.logo)):hover {
+  color: var(--deep);
+}
+.footer-main .logo {
+  margin-bottom: 8px;
+}
+.copyright {
+  font-size: 11px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-block: 17px;
+}

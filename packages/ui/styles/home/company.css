@@ -1,0 +1,14 @@
+.about-band {
+  padding: 54px 0;
+  background: #ffeedf;
+}
+.about-row {
+  align-items: center;
+}
+.about-row > div {
+  max-width: 48%;
+}
+.about-row p:not(.eyebrow) {
+  margin-bottom: 15px;
+  line-height: 1.8;
+}

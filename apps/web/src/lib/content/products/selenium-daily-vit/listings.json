@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "selenium-daily-vit-30-tab",
+    "name": "SELENIUM DAILY VIT 30 TAB",
+    "source": "https://www.zoserpharma.com/product-page/selenium-daily-vit-30-tab",
+    "description": "مكمل غذائي يومي متكامل بعبوة 30 قرص يجمع بين السيلينيوم (200 ميكروجرام)، فيتامينات A و C و E، والزنك، لتعزيز المناعة، حماية الخلايا بمضادات الأكسدة، ودعم طاقة وتوازن الجسم.",
+    "listedPrice": {
+      "amount": 155,
+      "currency": "EGP"
+    },
+    "gallery": [
+      {
+        "path": "/assets/products/selenium-daily-vit/gallery/selenium-daily-vit-head.webp",
+        "source": "",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "path": "/assets/products/selenium-daily-vit/box/front.jpg",
+        "source": "",
+        "width": 1024,
+        "height": 1024
+      }
+    ],
+    "categories": [
+      "adult-vitamins"
+    ]
+  }
+]

@@ -1,0 +1,2 @@
+.hs-canvas { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.hs-canvas.is-dragging { cursor: grabbing; }
