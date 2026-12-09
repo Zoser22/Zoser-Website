@@ -413,7 +413,8 @@ def build_stories():
         </div>
       </article>""")
     return f"""<!-- ============ SUPPORT AT EVERY STAGE ============ -->
-<section class="sec" id="stages">
+<section class="sec stagesec" id="stages">
+  <div class="sdivider" aria-hidden="true"><span class="pillbadge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><g transform="rotate(-40 12 12)"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></g></svg></span></div>
   <div class="wrap">
     <div class="eyebrow">Support at every stage</div>
     <h2>Start from the problem,<br>not from the product name.</h2>

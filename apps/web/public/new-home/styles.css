@@ -655,3 +655,57 @@ footer a:hover{color:#FFC078}
  .ticker .track span:not(:first-child){display:none}
  .ticker .track span b{display:none}
 }
+
+/* ================= LIGHT HERO with product group (v3) ================= */
+.hero.light{height:auto;min-height:740px;background:
+  radial-gradient(ellipse 55% 60% at 74% 58%,rgba(242,146,10,.16),rgba(242,146,10,0) 70%),
+  radial-gradient(ellipse 50% 50% at 12% 20%,rgba(219,91,41,.08),rgba(219,91,41,0) 70%),
+  linear-gradient(180deg,#FFF9F3 0%,#FFF1E4 100%);color:var(--ink);padding:120px 0 56px;display:flex;flex-direction:column}
+.hero.light .hpattern{position:absolute;inset:0;background:url(/new-home/img/hero-pattern.svg) 0 0/240px 240px repeat;opacity:.11;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.6),#000 30%,#000 75%,rgba(0,0,0,.4));mask-image:linear-gradient(180deg,rgba(0,0,0,.6),#000 30%,#000 75%,rgba(0,0,0,.4));pointer-events:none}
+.hero.light .ticker{position:absolute;top:0;left:0;right:0}
+.hero.light .hgrid{position:relative;z-index:5;flex:1;display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.hero.light .hcopy{position:relative;top:auto;left:auto;right:auto;padding:0;text-align:left;max-width:540px}
+.hero.light .heyebrow{color:var(--orange);font-weight:700}
+.hero.light h1{color:var(--ink);text-shadow:none}
+.hero.light h1 em{background:linear-gradient(96deg,#F2920A,#DB5B29);-webkit-background-clip:text;background-clip:text}
+.hero.light .hsub{margin:18px 0 0;color:#5E544B;text-shadow:none;max-width:480px}
+.hero.light .hcta{justify-content:flex-start}
+.hero.light .hcta .btn{box-shadow:0 12px 26px rgba(219,91,41,.3)}
+.hero.light .hcta .tlink{color:var(--deep);border-bottom-color:rgba(164,63,24,.35)}
+.hero.light .hshot{position:relative;margin-right:-40px}
+.hero.light .hshot::after{content:"";position:absolute;left:8%;right:4%;bottom:2%;height:9%;border-radius:50%;background:rgba(120,58,18,.22);filter:blur(18px);z-index:0}
+.hero.light .hshot img{position:relative;z-index:1;width:100%;height:auto;filter:drop-shadow(0 20px 26px rgba(120,58,18,.16))}
+/* nav over the light hero, before scrolling */
+.hero.light .hnav:not(.fixed){background:none;color:#6F655B}
+.hero.light .hnav:not(.fixed) .hbrand{color:#2A2724}
+.hero.light .hnav:not(.fixed) .hbrand i{box-shadow:0 4px 12px rgba(219,91,41,.25)}
+.hero.light .hnav:not(.fixed) .hmenu > a,.hero.light .hnav:not(.fixed) .megatrigger{color:#2A2724}
+.hero.light .hnav:not(.fixed) .hmenu > a:hover,.hero.light .hnav:not(.fixed) .megatrigger:hover{color:var(--deep)}
+.hero.light .hnav:not(.fixed) .hcart{border-color:var(--line);color:#2A2724;background:rgba(255,255,255,.6)}
+
+/* separator above Support at every stage */
+.stagesec{position:relative;background:#FFFDFB;border-top:1px solid var(--line);padding-top:calc(var(--sec) + 12px)}
+.sdivider{position:absolute;top:0;left:0;right:0;display:flex;justify-content:center;transform:translateY(-50%);pointer-events:none}
+.sdivider::before{content:"";position:absolute;top:50%;left:50%;width:min(560px,70%);height:2px;transform:translate(-50%,-50%);background:linear-gradient(90deg,rgba(219,91,41,0),#F2920A 30%,#DB5B29 70%,rgba(219,91,41,0))}
+.pillbadge{position:relative;width:52px;height:52px;border-radius:50%;background:#FFFDFB;border:1px solid rgba(219,91,41,.35);display:flex;align-items:center;justify-content:center;color:var(--orange);box-shadow:0 8px 20px rgba(120,58,18,.12)}
+
+@media (max-width:1149px){
+ .hero.light{min-height:700px}
+ .hero.light .hshot{margin-right:0}
+}
+@media (max-width:899px){
+ .hero.light{min-height:0;height:auto;padding:110px 0 44px}
+ .hero.light .hgrid{grid-template-columns:1fr;gap:28px;justify-items:center}
+ .hero.light .hcopy{text-align:center;max-width:600px;margin:0 auto}
+ .hero.light .hsub{margin:16px auto 0}
+ .hero.light .hcta{justify-content:center}
+ .hero.light .hshot{width:min(640px,100%)}
+}
+@media (max-width:599px){
+ .hero.light{height:auto;padding:118px 0 32px}
+ .hero.light .hcopy{top:auto;padding:0 8px}
+ .hero.light .hcta .tlink{border:1px solid rgba(164,63,24,.3);color:var(--deep)}
+ .hero.light .hpattern{background-size:180px 180px}
+ .hero.light .hshot{width:108%;margin:0 -4%}
+}
