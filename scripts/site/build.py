@@ -878,7 +878,40 @@ def catalog_js():
         for lbl, price, vid in p.get("variants", []):
             if vid != p["key"]:
                 items[vid] = dict(base, price=price, sub=f'{p["sub"].split(" · ")[0]} · {lbl}')
-    return "window.ZP=" + json.dumps(dict(items=items, freeFrom=FREE_FROM), ensure_ascii=False) + ";\n"
+    return "window.ZP=" + json.dumps(dict(items=items, freeFrom=FREE_FROM, search=search_index()), ensure_ascii=False) + ";\n"
+
+
+# Arabic names and everyday words people may type, per product.
+SEARCH_AR = {
+    "liprone": "ليبرون حديد انيميا فقر دم نقط اطفال",
+    "kids-appetite": "كيدز ابيتيت فاتح شهية شهيه اكل نمو اطفال شراب",
+    "kids-daily-vit-sleep": "كيدز ديلي فيت سليب نوم اطفال ميلاتونين شراب",
+    "melatonin": "ميلاتونين نوم ارق نقط كبار",
+    "eye-daily-vit": "اي ديلي فيت عين عيون نظر شاشة كبسولات",
+    "double-care": "دبل كير جل بشرة جلد احمرار حروق خدوش",
+    "selenium-daily-vit": "سيلينيوم ديلي فيت مناعة فيتامينات اقراص",
+}
+NEED_OF = {k: lbl for k, _img, lbl, *_ in STORIES}
+
+
+def search_index():
+    out = []
+    for p in PRODUCTS:
+        words = [p["sub"], p["desc"], cat_label(p["key"]), NEED_OF.get(p["key"], ""), SEARCH_AR.get(p["key"], "")]
+        words += [t for t, _ in p.get("benefits", [])] + [t for t, _ in p.get("ingredients", [])]
+        out.append(dict(t=p["name"], s=f'{cat_label(p["key"])} · {p["sub"]}', u=purl(p["key"]), i=f'{B}/img/{p["pk"]}', k=" ".join(words), g="Products"))
+    pages = [
+        ("All products", "Every product on one shelf", "/products/", "shop store catalog منتجات كل المنتجات"),
+        ("Kids", "Products for children", "/kids/", "children child baby اطفال طفل"),
+        ("Adults", "Products for adults", "/adults/", "adult men women كبار"),
+        ("Your needs", "Appetite, sleep, iron, eyes, skin, immunity", "/needs/", "need help sleep appetite iron eyes skin immunity احتياج"),
+        ("About Zoser", "Vision, mission, values and strategy", "/about/", "about company vision mission values strategy من نحن الشركة رؤية"),
+        ("Contact", "Phone, email and address", "/contact/", "contact phone call email address whatsapp تواصل اتصل رقم"),
+        ("Cart and checkout", "Cash on delivery, all governorates", "/checkout/", "checkout cart order delivery shipping دفع طلب شحن توصيل"),
+    ]
+    for t, sub, u, k in pages:
+        out.append(dict(t=t, s=sub, u=B + u, k=k, g="Pages"))
+    return out
 
 
 def write(rel, text):
