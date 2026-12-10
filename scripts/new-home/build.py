@@ -424,7 +424,7 @@ STORY_ALT = {
 HOME_STAGES = ["kids-appetite", "melatonin", "double-care", "selenium-daily-vit"]
 
 
-def build_stories(keys=None, more=False):
+def build_stories(keys=None, more=False, header=True):
     rows = []
     picked = [st for st in STORIES if keys is None or st[0] in keys]
     for i, (key, img, stage, title, text) in enumerate(picked):
@@ -441,12 +441,13 @@ def build_stories(keys=None, more=False):
       </article>""")
     more_link = (f'    <div class="smore"><a class="btn" href="{B}/needs/">See all {len(STORIES)} needs</a>'
                  f'<span>Sleep, iron, eyes and more, each with the product that fits it.</span></div>') if more else ""
+    top = ("""    <div class="eyebrow">Support at every stage</div>
+    <h2>Find the support<br>that fits your day.</h2>
+    <p class="lead">From a good appetite to a restful night, see which product helps with each part of your family's day.</p>""" if header else "")
     return f"""<!-- ============ SUPPORT AT EVERY STAGE ============ -->
-<section class="sec stagesec" id="stages">
+<section class="sec stagesec{'' if header else ' nohead'}" id="stages">
   <div class="wrap">
-    <div class="eyebrow">Support at every stage</div>
-    <h2>Start from the problem,<br>not from the product name.</h2>
-    <p class="lead">Whatever you started from, there is a product that stands with you at the next step. Find your stage, and see the product that fits it.</p>
+{top}
     <div class="stories">
 {chr(10).join(rows)}
     </div>
@@ -491,6 +492,21 @@ OFFERS = """<!-- ============ OFFERS STRIP ============ -->
 </section>"""
 
 
+BADGES = """<!-- ============ TRUST BADGES ============ -->
+<section class="badges" aria-label="Why Zoser">
+  <div class="wrap bgrid">
+    <div class="badge"><span class="bart"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="#FFF1E2" stroke="none"/><path d="M40 22h16M43 22v18L28 66a6 6 0 005 9h30a6 6 0 005-9L53 40V22"/><path d="M33 58h30" opacity=".5"/><circle cx="44" cy="64" r="2.5" fill="currentColor"/><circle cx="53" cy="68" r="1.8" fill="currentColor"/><circle cx="70" cy="30" r="11" fill="#fff"/><path d="M65.5 30l3 3 6-6"/></svg></span>
+      <h3>Quality checked</h3><p>Every product is checked for quality and safety.</p></div>
+    <div class="badge"><span class="bart"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="#FFF1E2" stroke="none"/><path d="M28 18h28l12 12v40H28z" fill="#fff"/><path d="M56 18v12h12M36 36h22M36 44h22M36 52h12"/><circle cx="60" cy="64" r="9" fill="#fff"/><path d="M55 71l-3 10 8-4 8 4-3-10"/><path d="M57 64l2 2 4-4"/></svg></span>
+      <h3>Officially registered</h3><p>Our products carry their registration numbers on the pack.</p></div>
+    <div class="badge"><span class="bart"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="#FFF1E2" stroke="none"/><path d="M30 28h36v46H30z" fill="#fff"/><path d="M30 38h36"/><path d="M37 48h3M44 48h15M37 56h3M44 56h15M37 64h3M44 64h10"/><path d="M40 20h16v8H40z" fill="#fff"/></svg></span>
+      <h3>Clear doses</h3><p>The dose and the ingredients are printed on every pack.</p></div>
+    <div class="badge"><span class="bart"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="#FFF1E2" stroke="none"/><circle cx="42" cy="34" r="9" fill="#fff"/><path d="M24 76v-8a18 18 0 0136 0v8" fill="#fff"/><path d="M36 52l6 8 6-8"/><path d="M42 60v16"/><rect x="58" y="22" width="22" height="16" rx="5" fill="#fff"/><path d="M63 38l-2 6 7-6M64 30h10M69 25v10"/></svg></span>
+      <h3>Pharmacist support</h3><p>Free advice before you order, by phone or WhatsApp.</p></div>
+  </div>
+</section>"""
+
+
 def build_home():
     s = (SRC / "home.html").read_text()
     s = s.replace("{{HEAD}}", head("Zoser Pharma · Dietary supplements for every stage",
@@ -500,6 +516,7 @@ def build_home():
     s = s.replace("{{GRID}}", "\n".join(card(k) for k in HOME_ORDER))
     s = s.replace("{{FOOTER}}", footer() + "\n</body>\n</html>")
     s = s.replace("{{STORIES}}", OFFERS + "\n\n" + build_stories(HOME_STAGES, more=True))
+    s = s.replace("{{BADGES}}", BADGES)
     s = s.replace("{{NEXT}}", next_step("Next step", "Ready when you are.",
                   "Pick a product, add it to the cart and pay cash when it arrives. Two or more products get a discount.",
                   ("Shop all products", f"{B}/products/"), ("Find your need first", f"{B}/needs/")))
@@ -532,7 +549,7 @@ def build_listing():
 </section>
 {OFFERS}
 {trust_strip()}
-{next_step("Not sure yet?", "Start from what you need.", "Tell us the problem, like a child who will not eat or nights without sleep, and see the product made for it.", ("Find your need", f"{B}/needs/"), ("Ask a pharmacist", f"{B}/contact/"))}"""
+{next_step("Not sure yet?", "Start from what you need.", "Pick what you want to support, like a good appetite or a restful night, and see the product made for it.", ("Find your need", f"{B}/needs/"), ("Ask a pharmacist", f"{B}/contact/"))}"""
     return page("All products · Zoser Pharma", "Every Zoser Pharma supplement for kids and adults, with doses and prices.", body)
 
 
@@ -666,11 +683,11 @@ def build_needs():
   <div class="wrap">
     {crumbs([("Home", B + "/"), ("Your needs", None)])}
     <div class="eyebrow">Your needs</div>
-    <h1 class="ph1">Start from the problem, <em>we show the product.</em></h1>
-    <p class="lead">Seven everyday needs, from a child who will not eat to tired eyes after a screen day. Find yours, read what helps, then go straight to the product.</p>
+    <h1 class="ph1">Find the right support, <em>for every day.</em></h1>
+    <p class="lead">Seven everyday needs, from a good appetite to rested eyes after a long screen day. Pick yours, read how the product helps, then go straight to it.</p>
   </div>
 </section>
-{build_stories()}
+{build_stories(header=False)}
 {OFFERS}
 {next_step("Next step", "Found your need?", "Add the product to your cart. Two products get 10% off, three get 15% off.", ("Shop all products", f"{B}/products/"), ("Ask a pharmacist", f"{B}/contact/"))}"""
     return page("Your needs · Zoser Pharma", "Find the Zoser Pharma product for your need: appetite, sleep, iron, eyes, skin and immunity.", body)
