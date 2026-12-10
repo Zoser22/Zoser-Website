@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Builds the Zoser Pharma website into site/ (served by Vercel, see vercel.json).
+"""Builds the Zoser Pharma website into apps/web/site/ (served by Vercel, see apps/web/vercel.json).
 
 Run from the repository root:  python3 scripts/site/build.py
 Every page shares one header, footer, mobile menu and cart drawer.
-Hand-written files (styles.css, site.js, snow.js, img/) live in site/ too.
+Hand-written files (styles.css, site.js, snow.js, img/) live in apps/web/site/ too.
 """
 import html
 import json
@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = Path(__file__).resolve().parent
-OUT = ROOT / "site"
+OUT = ROOT / "apps/web/site"
 B = ""
 
 PHONE = "+20 2 2274 9277"
