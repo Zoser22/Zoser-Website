@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800" preserveAspectRatio="xMaxYMid slice">
+  <defs>
+    <linearGradient id="b1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE2C2"/><stop offset="1" stop-color="#FFC48E"/></linearGradient>
+    <linearGradient id="b2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD0A3" stop-opacity=".9"/><stop offset="1" stop-color="#FBE9D8" stop-opacity=".2"/></linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.2" fill="#DB5B29"/></pattern>
+  </defs>
+  <!-- big soft blob behind the products -->
+  <path d="M760 210C820 90 1010 40 1160 90s290 150 270 300-90 300-280 330-360 10-440-90-10-230 50-330z" fill="url(#b1)" opacity=".75"/>
+  <path d="M700 300C730 170 900 120 1040 150s230 140 210 260-160 220-320 220-260-90-240-200z" fill="url(#b2)" opacity=".7"/>
+  <!-- offset outline of the blob -->
+  <path d="M740 190C810 60 1020 20 1180 75s300 160 270 315-110 310-300 335-370 0-450-110-30-235 40-325z" fill="none" stroke="#DB5B29" stroke-width="2" stroke-dasharray="3 12" stroke-linecap="round" opacity=".55"/>
+  <!-- rings -->
+  <circle cx="1010" cy="420" r="330" fill="none" stroke="#F2920A" stroke-width="1.5" opacity=".25"/>
+  <circle cx="1010" cy="420" r="390" fill="none" stroke="#F2920A" stroke-width="1" opacity=".15"/>
+  <!-- dot grids -->
+  <rect x="1240" y="40" width="176" height="132" fill="url(#dots)" opacity=".28"/>
+  <rect x="40" y="610" width="198" height="110" fill="url(#dots)" opacity=".18"/>
+  <!-- big faded shapes -->
+  <g transform="translate(640 120) rotate(-32)" opacity=".5"><rect x="-70" y="-26" width="140" height="52" rx="26" fill="#FFE0BF"/><path d="M-70 0a26 26 0 0126-26h44v52h-44a26 26 0 01-26-26z" fill="#F7B27A" opacity=".7"/></g>
+  <g transform="translate(1340 600) rotate(18)" fill="none" stroke="#DB5B29" stroke-width="3" opacity=".35">
+    <circle cx="-40" cy="20" r="14"/><circle cx="34" cy="-28" r="14"/><circle cx="40" cy="44" r="10"/><path d="M-27 13l48-33M36 -14l3 48"/>
+  </g>
+  <g transform="translate(560 690) rotate(-20)" opacity=".35"><path d="M-60 40C-60 -20 -10 -60 60 -60 60 0 20 40 -60 40z" fill="#F7C897"/><path d="M-60 40L30 -40" stroke="#DB5B29" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  <g transform="translate(1250 250)" opacity=".45" stroke="#F2920A" stroke-width="6" stroke-linecap="round"><path d="M0 -22v44M-22 0h44"/></g>
+  <g transform="translate(470 80)" opacity=".3" stroke="#DB5B29" stroke-width="4" stroke-linecap="round"><path d="M0 -14v28M-14 0h28"/></g>
+  <circle cx="1390" cy="420" r="26" fill="#FFCF9C" opacity=".55"/>
+  <circle cx="700" cy="560" r="12" fill="#F2920A" opacity=".3"/>
+</svg>
