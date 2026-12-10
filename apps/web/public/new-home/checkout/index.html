@@ -12,11 +12,13 @@
 <link rel="icon" href="/assets/brand/logos/zoser-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Cairo:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/new-home/styles.css">
 </head>
 <body class="checkout">
   <div class="ticker" aria-hidden="true"><div class="track">
+    <span>10% off any 2 products, 15% off any 3<b></b></span>
+    <span>Free delivery on orders from 600 EGP<b></b></span>
     <span>Delivery to all governorates<b></b></span>
     <span>Free pharmacist consultation with every order<b></b></span>
     <span>Genuine Zoser Pharma products<b></b></span>
@@ -35,6 +37,7 @@
               <a class="mrow" href="/new-home/products/liprone/"><span class="mth"><img src="/new-home/img/pk_liprone.webp" alt=""></span><span><b>Liprone</b><small>Liposomal iron drops · 30 ml</small></span></a>
               <a class="mrow" href="/new-home/products/kids-appetite/"><span class="mth"><img src="/new-home/img/pk_kidsapp.webp" alt=""></span><span><b>Kids Appetite Syrup</b><small>Appetite and growth syrup · 125 ml</small></span></a>
               <a class="mrow" href="/new-home/products/kids-daily-vit-sleep/"><span class="mth"><img src="/new-home/img/pk_kidssleep.webp" alt=""></span><span><b>Kids Daily-Vit Sleep</b><small>Gentle sleep syrup · 60 ml</small></span></a>
+              <a class="mrow" href="/new-home/products/double-care/"><span class="mth"><img src="/new-home/img/pk_doublecare.webp" alt=""></span><span><b>Double Care Skin Gel</b><small>Soothing skin gel · 50 g</small></span></a>
             </div>
             <div>
               <div class="mk">Adults</div>
@@ -100,9 +103,10 @@
       <h3>Your order</h3>
       <div id="colist"></div>
       <div class="drow"><span>Subtotal</span><b id="cosub">0 EGP</b></div>
+      <div class="drow disc" id="codiscrow" hidden><span id="codisclbl">Discount</span><b id="codisc">0 EGP</b></div>
       <div class="drow"><span>Delivery</span><b id="codel">Choose a governorate</b></div>
       <div class="drow total"><span>Total</span><b id="cotot">0 EGP</b></div>
-      <p class="dnote">Free delivery on orders from 600 EGP.</p>
+      <p class="dnote">10% off any 2 products, 15% off any 3. Free delivery on orders from 600 EGP.</p>
     </aside>
     <div class="codone" id="codone" hidden>
       <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
@@ -143,7 +147,9 @@
   <div class="dlist" id="dlist"></div>
   <div class="dfoot">
     <div class="drow"><span>Subtotal</span><b id="dsub">0 EGP</b></div>
-    <p class="dnote">Delivery is worked out at checkout. Free from 600 EGP. You pay cash on delivery.</p>
+    <div class="drow disc" id="ddiscrow" hidden><span id="ddisclbl">Discount</span><b id="ddisc">0 EGP</b></div>
+    <div class="drow dtot" id="dtotrow" hidden><span>Total before delivery</span><b id="dtot">0 EGP</b></div>
+    <p class="dnote">10% off any 2 products, 15% off any 3. Delivery is worked out at checkout, free from 600 EGP. You pay cash on delivery.</p>
     <a class="btn dgo" href="/new-home/checkout/">Checkout</a>
     <button type="button" class="dcont" data-close-cart>Continue shopping</button>
   </div>

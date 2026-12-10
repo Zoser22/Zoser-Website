@@ -4,7 +4,7 @@
 <!-- ============ 0 · HERO ============ -->
 <section class="hero light" aria-label="Zoser Pharma">
 {{TOPBAR}}
-  <div class="hpattern" aria-hidden="true"></div>
+  <div class="hpattern" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
   <div class="wrap hgrid">
     <div class="hcopy">
       <div class="heyebrow">Zoser Pharma · Dietary supplements</div>
@@ -13,6 +13,7 @@
       <div class="hcta"><a class="btn" href="/new-home/products/">Shop all products</a><a class="tlink" href="#shop">See the full range</a></div>
     </div>
     <div class="hshot">
+      <span class="podium" aria-hidden="true"></span>
       <img src="/new-home/img/hero-v2.webp" srcset="/new-home/img/hero-v2-720.webp 720w, /new-home/img/hero-v2.webp 1400w" sizes="(max-width: 899px) 92vw, 56vw" width="1400" height="807" alt="Zoser Pharma products: Kids Appetite Syrup, Kids Daily-Vit Sleep, Liprone, Eye Daily Vit, Selenium Daily Vit, Double Care Skin Gel and Melatonin Drops" fetchpriority="high">
     </div>
   </div>
@@ -27,33 +28,7 @@
   <div class="wrap">
     <div class="eyebrow">Shop by category</div>
     <h2>Two shelves. <em>One for them, one for you.</em></h2>
-    <div class="cats">
-      <a class="cat kids" href="/new-home/kids/">
-        <div class="txt">
-          <div class="k">Kids</div>
-          <h3>Better appetite, calmer sleep, the right iron.</h3>
-          <p>Flavours children actually take, in doses written for their age.</p>
-          <span class="go">Shop kids products <span>→</span></span>
-        </div>
-        <div class="packs">
-          <img class="c-liprone" src="/new-home/img/pk_liprone.webp" alt="Liprone pack">
-          <img class="c-kidssleep" src="/new-home/img/pk_kidssleep.webp" alt="Kids Daily-Vit Sleep pack">
-          <img class="c-kidsapp" src="/new-home/img/pk_kidsapp.webp" alt="Kids Appetite Syrup pack">
-        </div>
-      </a>
-      <a class="cat adults" href="/new-home/adults/">
-        <div class="txt">
-          <div class="k">Adults</div>
-          <h3>Sleep, eyes, skin and everyday immune support.</h3>
-          <p>For the end of a long day, and the morning after a short night.</p>
-          <span class="go">Shop adult products <span>→</span></span>
-        </div>
-        <div class="packs">
-          <img class="c-eye" src="/new-home/img/pk_eye.webp" alt="Eye Daily Vit pack">
-          <img class="c-melatonin" src="/new-home/img/pk_melatonin.webp" alt="Melatonin Drops pack">
-        </div>
-      </a>
-    </div>
+{{CATS}}
   </div>
 </section>
 
@@ -84,21 +59,21 @@
     <h2>People tried it and told us.</h2>
     <p class="lead">Real words from customers across Egypt, each one on a different product.</p>
     <div class="tgrid">
-      <article class="tcard"><div class="stars" aria-label="5 out of 5">★★★★★</div>
-        <q>My daughter used to sit in front of her plate for an hour and leave the food as it was. I started giving her Kids Appetite, and in less than a month she was the one telling me she was hungry. I had not heard that from her in a long time.</q>
-        <div class="tfoot"><div><div class="tname">Rania M.</div><div class="tmeta">33 · Sharqia</div></div><span class="ttag">Kids Appetite Syrup</span></div></article>
-      <article class="tcard"><div class="stars" aria-label="5 out of 5">★★★★★</div>
-        <q>My work can run until 2 am, and after I shut the laptop I used to stay awake for two more hours. Melatonin Drops fixed that. Now I fall asleep in about half an hour.</q>
-        <div class="tfoot"><div><div class="tname">Omar K.</div><div class="tmeta">29 · Cairo</div></div><span class="ttag">Melatonin Drops</span></div></article>
-      <article class="tcard"><div class="stars" aria-label="5 out of 5">★★★★★</div>
-        <q>By the end of the day my eyes burned from the screen, and it stayed like that for a while. Then I heard about Eye Daily Vit and tried it. After two weeks the burning eased, and now I can keep working at night.</q>
-        <div class="tfoot"><div><div class="tname">Dina H.</div><div class="tmeta">41 · Alexandria</div></div><span class="ttag">Eye Daily Vit</span></div></article>
-      <article class="tcard"><div class="stars" aria-label="5 out of 5">★★★★★</div>
-        <q>My face gets red from time to time. The first time I used the gel, the redness calmed down and my skin felt comfortable and moisturised. I also like that it does not leave my face sticky.</q>
-        <div class="tfoot"><div><div class="tname">Mahmoud S.</div><div class="tmeta">36 · Dakahlia</div></div><span class="ttag">Double Care Skin Gel</span></div></article>
-      <article class="tcard"><div class="stars" aria-label="5 out of 5">★★★★★</div>
-        <q>The doctor told me my daughter needed iron, and I was worried about the taste. Liprone turned out easier than I expected. She took the drops with no fuss at all.</q>
-        <div class="tfoot"><div><div class="tname">Aya F.</div><div class="tmeta">30 · Assiut</div></div><span class="ttag">Liprone</span></div></article>
+      <article class="tcard ar"><div class="stars" aria-label="5 out of 5">★★★★★</div>
+        <q lang="ar" dir="rtl">بنتي كانت تقعد ساعة قدام الطبق وتسيب الأكل زي ما هو<br>بدأت أديها كيدز أبيتيت وبعد أقل من شهر لقيتها هي اللي بتقولي ماما أنا جعانة<br>بقالي كتير مسمعتش منها الكلمة دي</q>
+        <div class="tfoot"><div lang="ar" dir="rtl"><div class="tname">رانيا م.</div><div class="tmeta">٣٣ سنة · الشرقية</div></div><span class="ttag">Kids Appetite Syrup</span></div></article>
+      <article class="tcard ar"><div class="stars" aria-label="5 out of 5">★★★★★</div>
+        <q lang="ar" dir="rtl">شغلي ممكن يوصل لحد اتنين بالليل وبعد ما أقفله كنت أفضل صاحي ساعتين كمان<br>ميلاتونين دروبس هو اللي ظبط الدنيا بقيت بنام بعد نص ساعة تقريبا</q>
+        <div class="tfoot"><div lang="ar" dir="rtl"><div class="tname">عمر ك.</div><div class="tmeta">٢٩ سنة · القاهرة</div></div><span class="ttag">Melatonin Drops</span></div></article>
+      <article class="tcard ar"><div class="stars" aria-label="5 out of 5">★★★★★</div>
+        <q lang="ar" dir="rtl">آخر اليوم عيني كانت بتحرقني من الشاشة وفضلت كده فترة<br>لحد ما سمعت عن آي ديلي فيت وجربته وبعد أسبوعين حسيت إن الحرقان خف وبقيت أقدر أكمل شغلي بالليل</q>
+        <div class="tfoot"><div lang="ar" dir="rtl"><div class="tname">دينا ح.</div><div class="tmeta">٤١ سنة · الإسكندرية</div></div><span class="ttag">Eye Daily Vit</span></div></article>
+      <article class="tcard ar"><div class="stars" aria-label="5 out of 5">★★★★★</div>
+        <q lang="ar" dir="rtl">وشي بيحمر من وقت للتاني<br>أول مرة حطيت الجل حسيت إن الاحمرار هدي وإن البشرة بقت مرتاحة ومرطبة<br>وعجبني إنه ما سابش وشي بيلزق</q>
+        <div class="tfoot"><div lang="ar" dir="rtl"><div class="tname">محمود س.</div><div class="tmeta">٣٦ سنة · الدقهلية</div></div><span class="ttag">Double Care Skin Gel</span></div></article>
+      <article class="tcard ar"><div class="stars" aria-label="5 out of 5">★★★★★</div>
+        <q lang="ar" dir="rtl">الدكتورة قالتلي إن بنتي محتاجة حديد وكنت شايلة هم الطعم<br>بس ليبرون طلع اسهل من اللي كنت خايفة منه خدت النقط عادي خالص</q>
+        <div class="tfoot"><div lang="ar" dir="rtl"><div class="tname">آية ف.</div><div class="tmeta">٣٠ سنة · أسيوط</div></div><span class="ttag">Liprone</span></div></article>
       <article class="tcard rev"><div class="qmark" aria-hidden="true">”</div>
         <div class="revt">Your review here</div>
         <div class="revb">Reviews go up word for word, with the writer's written consent. Until then the slot stays open.</div>

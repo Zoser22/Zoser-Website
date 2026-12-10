@@ -115,7 +115,7 @@ PRODUCTS = [
              ("Good for", "People who spend long hours on a computer or phone, or whose eyes feel tired or blurry after work.")],
     ),
     dict(
-        key="double-care", name="Double Care Skin Gel", sub="Soothing skin gel · 50 g", cat="adults", price=120,
+        key="double-care", name="Double Care Skin Gel", sub="Soothing skin gel · 50 g", cat="adults", cats=["kids", "adults"], price=120,
         pk="pk_doublecare.webp", gallery=[("card/double-care.webp","Double Care Skin Gel, tube and pack"),("p/double-care-botanical.webp","Double Care Skin Gel with tea tree, aloe vera and jojoba")],
         desc="A light skin gel with aloe vera, panthenol and tea tree oil. "
              "Soothes redness, keeps skin from drying out and calms minor scratches and superficial burns.",
@@ -148,6 +148,18 @@ PRODUCTS = [
     ),
 ]
 BY = {p["key"]: p for p in PRODUCTS}
+
+
+def cats_of(key):
+    return BY[key].get("cats", [BY[key]["cat"]])
+
+
+def in_cat(key, cat):
+    return cat in cats_of(key)
+
+
+def cat_label(key):
+    return " & ".join("Kids" if c == "kids" else "Adults" for c in cats_of(key))
 HOME_ORDER = ["kids-appetite", "liprone", "melatonin", "double-care"]
 ALL_ORDER = ["liprone", "kids-appetite", "kids-daily-vit-sleep", "melatonin", "eye-daily-vit", "double-care", "selenium-daily-vit"]
 CATS = {
@@ -182,7 +194,7 @@ def head(title, desc):
 <link rel="icon" href="/assets/brand/logos/zoser-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Cairo:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{B}/styles.css">
 </head>"""
 
@@ -195,9 +207,11 @@ def mega_row(key):
 
 def topbar(home=False):
     cls = "hnav" if home else "hnav solid"
-    kids = "\n              ".join(mega_row(k) for k in ALL_ORDER if BY[k]["cat"] == "kids")
-    adults = "\n              ".join(mega_row(k) for k in ALL_ORDER if BY[k]["cat"] == "adults")
+    kids = "\n              ".join(mega_row(k) for k in ALL_ORDER if in_cat(k, "kids"))
+    adults = "\n              ".join(mega_row(k) for k in ALL_ORDER if in_cat(k, "adults"))
     ticker = """  <div class="ticker" aria-hidden="true"><div class="track">
+    <span>10% off any 2 products, 15% off any 3<b></b></span>
+    <span>Free delivery on orders from 600 EGP<b></b></span>
     <span>Delivery to all governorates<b></b></span>
     <span>Free pharmacist consultation with every order<b></b></span>
     <span>Genuine Zoser Pharma products<b></b></span>
@@ -306,7 +320,9 @@ def footer():
   <div class="dlist" id="dlist"></div>
   <div class="dfoot">
     <div class="drow"><span>Subtotal</span><b id="dsub">0 EGP</b></div>
-    <p class="dnote">Delivery is worked out at checkout. Free from {FREE_FROM} EGP. You pay cash on delivery.</p>
+    <div class="drow disc" id="ddiscrow" hidden><span id="ddisclbl">Discount</span><b id="ddisc">0 EGP</b></div>
+    <div class="drow dtot" id="dtotrow" hidden><span>Total before delivery</span><b id="dtot">0 EGP</b></div>
+    <p class="dnote">10% off any 2 products, 15% off any 3. Delivery is worked out at checkout, free from {FREE_FROM} EGP. You pay cash on delivery.</p>
     <a class="btn dgo" href="{B}/checkout/">Checkout</a>
     <button type="button" class="dcont" data-close-cart>Continue shopping</button>
   </div>
@@ -323,8 +339,8 @@ def page(title, desc, body, cls=""):
 
 def card(key, tag=True):
     p = BY[key]
-    t = f'<span class="tag">{"Kids" if p["cat"] == "kids" else "Adults"}</span>' if tag else ""
-    return f"""      <article class="card" data-cat="{p["cat"]}"><a class="plate photo" href="{purl(key)}">{t}<img src="{B}/img/card/{key}-600.webp" srcset="{B}/img/card/{key}-600.webp 600w, {B}/img/card/{key}.webp 1000w" sizes="(max-width: 599px) 48vw, 300px" width="600" height="600" alt="{e(p["name"])}" loading="lazy"></a>
+    t = f'<span class="tag">{cat_label(key)}</span>' if tag else ""
+    return f"""      <article class="card" data-cat="{" ".join(cats_of(key))}"><a class="plate photo" href="{purl(key)}">{t}<img src="{B}/img/card/{key}-600.webp" srcset="{B}/img/card/{key}-600.webp 600w, {B}/img/card/{key}.webp 1000w" sizes="(max-width: 599px) 48vw, 300px" width="600" height="600" alt="{e(p["name"])}" loading="lazy"></a>
         <div class="meta"><h3><a href="{purl(key)}">{e(p["name"])}</a></h3><div class="sub">{e(p["sub"])}</div>
         <div class="row"><span class="price">{p["price"]}<i>EGP</i></span><button type="button" class="add" data-add="{key}" aria-label="Add {e(p["name"])} to cart"><span class="l">Add to cart</span><span class="s">Add</span></button></div></div></article>"""
 
@@ -409,7 +425,6 @@ def build_stories():
       </article>""")
     return f"""<!-- ============ SUPPORT AT EVERY STAGE ============ -->
 <section class="sec stagesec" id="stages">
-  <div class="sdivider" aria-hidden="true"><span class="pillbadge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><g transform="rotate(-40 12 12)"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></g></svg></span></div>
   <div class="wrap">
     <div class="eyebrow">Support at every stage</div>
     <h2>Start from the problem,<br>not from the product name.</h2>
@@ -417,6 +432,42 @@ def build_stories():
     <div class="stories">
 {chr(10).join(rows)}
     </div>
+  </div>
+</section>"""
+
+
+def cat_tiles():
+    tiles = []
+    for cat, img, h, p, go in (
+        ("kids", "p/liprone-2.webp", "Better appetite, calmer sleep, the right iron.",
+         "Flavours children actually take, in doses written for their age.", "Shop kids products"),
+        ("adults", "stage/melatonin.webp", "Sleep, eyes, skin and everyday immune support.",
+         "For the end of a long day, and the morning after a short night.", "Shop adult products"),
+    ):
+        keys = [k for k in ALL_ORDER if in_cat(k, cat)]
+        packs = "".join(f'<img style="--i:{i}" src="{B}/img/{BY[k]["pk"]}" alt="">' for i, k in enumerate(keys))
+        tiles.append(f"""      <a class="ctile {cat}" href="{B}/{cat}/">
+        <span class="cphoto" style="background-image:url({B}/img/{img})" aria-hidden="true"></span>
+        <span class="cshade" aria-hidden="true"></span>
+        <span class="carrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        <span class="cbody">
+          <span class="ck">{CATS[cat]["label"]} · {len(keys)} products</span>
+          <span class="ch">{h}</span>
+          <span class="cp">{p}</span>
+          <span class="cpacks" aria-hidden="true">{packs}</span>
+          <span class="cgo">{go} <span>→</span></span>
+        </span>
+      </a>""")
+    return '    <div class="ctiles">\n' + "\n".join(tiles) + "\n    </div>"
+
+
+OFFERS = """<!-- ============ OFFERS STRIP ============ -->
+<section class="offers" aria-label="Offers">
+  <div class="wrap ogrid">
+    <div class="otitle"><span class="ok">Offers on every order</span><b>Buy more, pay less.</b></div>
+    <div class="oitem"><span class="obig">10%<small>off</small></span><span class="otxt"><b>Any 2 products</b>Mix kids and adults as you like.</span></div>
+    <div class="oitem"><span class="obig">15%<small>off</small></span><span class="otxt"><b>Any 3 products</b>Or more, the discount is taken off in the cart.</span></div>
+    <div class="oitem"><span class="obig ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg></span><span class="otxt"><b>Free delivery</b>On orders of 600 EGP or more.</span></div>
   </div>
 </section>"""
 
@@ -429,7 +480,8 @@ def build_home():
     s = s.replace("{{MNAV}}", mnav())
     s = s.replace("{{GRID}}", "\n".join(card(k) for k in HOME_ORDER))
     s = s.replace("{{FOOTER}}", footer() + "\n</body>\n</html>")
-    s = s.replace("{{STORIES}}", build_stories())
+    s = s.replace("{{STORIES}}", OFFERS + "\n\n" + build_stories())
+    s = s.replace("{{CATS}}", cat_tiles())
     return s
 
 
@@ -463,7 +515,7 @@ def build_listing():
 def build_category(cat):
     c = CATS[cat]
     other = "adults" if cat == "kids" else "kids"
-    keys = [k for k in ALL_ORDER if BY[k]["cat"] == cat]
+    keys = [k for k in ALL_ORDER if in_cat(k, cat)]
     packs = "".join(f'<img src="{B}/img/{BY[k]["pk"]}" alt="">' for k in keys[:3])
     grid = "\n".join(card(k, tag=False) for k in keys)
     body = f"""<section class="phead cathead {cat}">
@@ -522,22 +574,22 @@ def build_product(key):
     deliv = (f"<p>We deliver to every governorate. Delivery is 75 to 120 EGP depending on where you live, and free on orders from {FREE_FROM} EGP. "
              "You pay the courier in cash when the order arrives.</p>"
              f'<p>Questions about the dose? Call us on <a href="tel:{PHONE_TEL}">{PHONE}</a> before you order.</p>')
-    cat_label = "Kids" if p["cat"] == "kids" else "Adults"
-    cat_url = f"{B}/{p['cat']}/"
+    clabel = cat_label(key)
+    cat_url = f"{B}/{p['cat']}/" if len(cats_of(key)) == 1 else f"{B}/products/"
     same = [k for k in ALL_ORDER if k != key and BY[k]["cat"] == p["cat"]]
     rest = [k for k in ALL_ORDER if k != key and BY[k]["cat"] != p["cat"]]
     related = (same + rest)[:4]
     rel = "\n".join(card(k) for k in related)
     body = f"""<section class="pdp">
   <div class="wrap">
-    {crumbs([("Home", B + "/"), (cat_label, cat_url), (p["name"], None)])}
+    {crumbs([("Home", B + "/"), (clabel, cat_url), (p["name"], None)])}
     <div class="pgrid">
       <div class="gallery">
         {main}
         <div class="gthumbs">{thumbs}</div>
       </div>
       <div class="pinfo">
-        <a class="pcat" href="{cat_url}">{cat_label}</a>
+        <a class="pcat" href="{cat_url}">{clabel}</a>
         <h1>{e(p["name"])}</h1>
         <p class="psub">{e(p["sub"])}</p>
         <div class="pprice"><span id="pprice">{p["price"]}</span><i>EGP</i></div>
@@ -554,6 +606,7 @@ def build_product(key):
         </div>
         <ul class="ptrust">
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>Delivery to all governorates, free from {FREE_FROM} EGP</li>
+          <li class="poffer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg>10% off any 2 products, 15% off any 3</li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M2.5 10h19"/></svg>Cash on delivery</li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 4v6c0 4-3 6.5-7 8-4-1.5-7-4-7-8V7z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>Genuine Zoser Pharma product</li>
         </ul>
@@ -617,18 +670,7 @@ def build_about():
   <div class="wrap">
     <div class="eyebrow">What we make</div>
     <h2>Two shelves. <em>One for them, one for you.</em></h2>
-    <div class="cats">
-      <a class="cat kids" href="{B}/kids/">
-        <div class="txt"><div class="k">Kids</div><h3>Better appetite, calmer sleep, the right iron.</h3>
-          <p>Flavours children actually take, in doses written for their age.</p><span class="go">Shop kids products <span>→</span></span></div>
-        <div class="packs"><img class="c-liprone" src="{B}/img/pk_liprone.webp" alt=""><img class="c-kidssleep" src="{B}/img/pk_kidssleep.webp" alt=""><img class="c-kidsapp" src="{B}/img/pk_kidsapp.webp" alt=""></div>
-      </a>
-      <a class="cat adults" href="{B}/adults/">
-        <div class="txt"><div class="k">Adults</div><h3>Sleep, eyes, skin and everyday immune support.</h3>
-          <p>For the end of a long day, and the morning after a short night.</p><span class="go">Shop adult products <span>→</span></span></div>
-        <div class="packs"><img class="c-eye" src="{B}/img/pk_eye.webp" alt=""><img class="c-melatonin" src="{B}/img/pk_melatonin.webp" alt=""></div>
-      </a>
-    </div>
+{cat_tiles()}
   </div>
 </section>"""
     return page("About Zoser · Zoser Pharma", "Zoser Pharma makes dietary supplements for kids and adults in Egypt.", body)
@@ -698,9 +740,10 @@ def build_checkout():
       <h3>Your order</h3>
       <div id="colist"></div>
       <div class="drow"><span>Subtotal</span><b id="cosub">0 EGP</b></div>
+      <div class="drow disc" id="codiscrow" hidden><span id="codisclbl">Discount</span><b id="codisc">0 EGP</b></div>
       <div class="drow"><span>Delivery</span><b id="codel">Choose a governorate</b></div>
       <div class="drow total"><span>Total</span><b id="cotot">0 EGP</b></div>
-      <p class="dnote">Free delivery on orders from {FREE_FROM} EGP.</p>
+      <p class="dnote">10% off any 2 products, 15% off any 3. Free delivery on orders from {FREE_FROM} EGP.</p>
     </aside>
     <div class="codone" id="codone" hidden>
       <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>

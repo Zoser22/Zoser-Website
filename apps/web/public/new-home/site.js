@@ -76,7 +76,7 @@
     p.addEventListener("click", function () {
       var f = p.getAttribute("data-f");
       pills.forEach(function (o) { var on = o === p; o.classList.toggle("on", on); o.setAttribute("aria-pressed", on ? "true" : "false"); });
-      $$(".grid .card[data-cat]").forEach(function (c) { c.hidden = !(f === "all" || c.getAttribute("data-cat") === f); });
+      $$(".grid .card[data-cat]").forEach(function (c) { c.hidden = !(f === "all" || c.getAttribute("data-cat").split(" ").indexOf(f) > -1); });
     });
   });
 
@@ -87,6 +87,16 @@
   function lines() { return load().filter(function (l) { return ZP.items[l.id] && l.qty > 0; }); }
   function count() { return lines().reduce(function (s, l) { return s + l.qty; }, 0); }
   function subtotal() { return lines().reduce(function (s, l) { return s + l.qty * ZP.items[l.id].price; }, 0); }
+  /* offers: 10% off 2 items, 15% off 3 or more (counted by quantity) */
+  function discRate() { var n = count(); return n >= 3 ? 0.15 : n >= 2 ? 0.10 : 0; }
+  function discount() { return Math.round(subtotal() * discRate()); }
+  function discLabel() { return "Discount (" + Math.round(discRate() * 100) + "% off " + (count() >= 3 ? "3 or more" : "2") + " products)"; }
+  function offerHint() {
+    var n = count();
+    if (n === 1) return '<span>Add <b>1 more product</b> to get 10% off.</span>';
+    if (n === 2) return '<span><b>10% off</b> applied. Add 1 more product for 15% off.</span>';
+    return '<span><b>15% off</b> applied to your order.</span>';
+  }
   function add(id, qty) {
     var c = load(), f = c.filter(function (l) { return l.id === id; })[0];
     if (f) f.qty = Math.min(20, f.qty + qty); else c.push({ id: id, qty: qty });
@@ -116,10 +126,13 @@
       list.innerHTML = ls.length ? ls.map(function (l) { return lineHTML(l, true); }).join("") :
         '<div class="dempty"><p>Your cart is empty.</p><a class="tlink" href="/new-home/products/">Browse the products</a></div>';
       $("#dsub").textContent = money(sub);
+      var d = discount();
+      $("#ddiscrow").hidden = !d; $("#dtotrow").hidden = !d;
+      if (d) { $("#ddisclbl").textContent = discLabel(); $("#ddisc").textContent = "− " + money(d); $("#dtot").textContent = money(sub - d); }
       var free = $("#dfree"), left = ZP.freeFrom - sub;
-      free.innerHTML = !ls.length ? "" : left > 0 ?
+      free.innerHTML = !ls.length ? "" : '<div class="doffer">' + offerHint() + '</div>' + (left > 0 ?
         '<span>Add <b>' + money(left) + '</b> more for free delivery.</span><i><s style="width:' + Math.min(100, sub / ZP.freeFrom * 100) + '%"></s></i>' :
-        '<span><b>Free delivery</b> on this order.</span><i><s style="width:100%"></s></i>';
+        '<span><b>Free delivery</b> on this order.</span><i><s style="width:100%"></s></i>');
       $(".dgo").classList.toggle("disabled", !ls.length);
     }
     renderCheckout();
@@ -161,6 +174,13 @@
 
   /* ---------- product page ---------- */
   var gimg = document.getElementById("gimg");
+  /* the main picture box takes the picture's own shape (between 4:5 and 4:3), so it is filled edge to edge */
+  function fitMain() {
+    if (!gimg || !gimg.naturalWidth) return;
+    var r = Math.max(0.8, Math.min(4 / 3, gimg.naturalWidth / gimg.naturalHeight));
+    gimg.parentNode.style.setProperty("--ar", r.toFixed(3));
+  }
+  if (gimg) { gimg.addEventListener("load", fitMain); fitMain(); }
   $$(".gth").forEach(function (b) {
     b.addEventListener("click", function () {
       $$(".gth").forEach(function (o) { o.classList.toggle("on", o === b); });
@@ -206,8 +226,11 @@
     $("#colist").innerHTML = ls.length ? ls.map(function (l) { return lineHTML(l, true); }).join("") :
       '<div class="dempty"><p>Your cart is empty.</p><a class="tlink" href="/new-home/products/">Browse the products</a></div>';
     $("#cosub").textContent = money(sub);
+    var d = discount();
+    $("#codiscrow").hidden = !d;
+    if (d) { $("#codisclbl").textContent = discLabel(); $("#codisc").textContent = "− " + money(d); }
     $("#codel").textContent = fee === null ? (sub >= ZP.freeFrom && sub > 0 ? "Free" : "Choose a governorate") : fee === 0 ? "Free" : money(fee);
-    $("#cotot").textContent = money(sub + (fee || 0));
+    $("#cotot").textContent = money(sub - d + (fee || 0));
   }
   if (coform) {
     $("#gov").addEventListener("change", renderCheckout);
