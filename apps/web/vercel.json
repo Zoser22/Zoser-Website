@@ -17,6 +17,11 @@
       "permanent": true
     },
     {
+      "source": "/new-home/:path*/",
+      "destination": "/:path*/",
+      "permanent": true
+    },
+    {
       "source": "/new-home/:path*",
       "destination": "/:path*",
       "permanent": true
