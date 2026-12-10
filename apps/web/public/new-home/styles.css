@@ -1070,3 +1070,7 @@ footer a:hover{color:#FFC078}
  @keyframes flow{from{background-position:0 100%}to{background-position:-1440px 100%}}
 }
 @media (max-width:599px){ .sec.wash::before,.phead::before,.nextstep::before,.badges::before{height:150px;background-size:980px 150px;opacity:.7} }
+
+/* round 11: no box on hover, only the current page gets the pill */
+.hnav .hmenu > a:hover,.hnav .hmenu .megatrigger:hover{background:none;color:var(--deep)}
+.hnav .hmenu > a.on:hover,.hnav .hmenu .megatrigger.on:hover{background:#FFDDC2;color:#A43F18}

@@ -330,7 +330,8 @@ def footer():
 </aside>
 
 <script src="{B}/catalog.js"></script>
-<script src="{B}/site.js" defer></script>"""
+<script src="{B}/site.js" defer></script>
+<script src="{B}/snow.js" defer></script>"""
 
 
 def page(title, desc, body, cls=""):
