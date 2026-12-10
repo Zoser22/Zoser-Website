@@ -942,3 +942,22 @@ footer a:hover{color:#FFC078}
 .hero.light .hpattern::after{content:"";position:absolute;inset:0;background:url(/new-home/img/hero-pattern-v2.svg) center/cover no-repeat;opacity:0}
 .hero.light .orb{opacity:.55}
 @media (max-width:899px){ .hero.light .hpattern{background-position:70% 85%,center} }
+
+/* round 6: mesh gradient hero, no shapes */
+.hero.light{background:
+  radial-gradient(60% 70% at 78% 42%,rgba(242,146,10,.42) 0%,rgba(242,146,10,0) 60%),
+  radial-gradient(45% 55% at 95% 95%,rgba(219,91,41,.38) 0%,rgba(219,91,41,0) 65%),
+  radial-gradient(40% 50% at 92% 5%,rgba(255,214,140,.7) 0%,rgba(255,214,140,0) 65%),
+  radial-gradient(45% 55% at 50% 100%,rgba(255,168,128,.42) 0%,rgba(255,168,128,0) 65%),
+  radial-gradient(50% 60% at 5% 10%,rgba(255,206,160,.55) 0%,rgba(255,206,160,0) 65%),
+  linear-gradient(120deg,#FFF9F2 0%,#FFF1E3 45%,#FFE6CF 100%)}
+.hero.light .hpattern{background:none;opacity:1;animation:none;filter:blur(70px)}
+.hero.light .orb{filter:none;opacity:.7}
+.hero.light .o1{width:46vw;height:46vw;max-width:640px;max-height:640px;left:auto;right:4%;top:6%;background:radial-gradient(circle,rgba(255,177,80,.75),rgba(255,177,80,0) 70%);animation:mesh1 20s ease-in-out infinite alternate}
+.hero.light .o2{width:38vw;height:38vw;max-width:520px;max-height:520px;right:-6%;bottom:-18%;background:radial-gradient(circle,rgba(219,91,41,.55),rgba(219,91,41,0) 70%);animation:mesh2 24s ease-in-out infinite alternate}
+.hero.light .o3{width:34vw;height:34vw;max-width:480px;max-height:480px;left:30%;top:auto;bottom:-20%;background:radial-gradient(circle,rgba(255,150,120,.45),rgba(255,150,120,0) 70%);animation:mesh3 18s ease-in-out infinite alternate}
+@keyframes mesh1{from{transform:translate(0,0) scale(1)}to{transform:translate(-60px,40px) scale(1.12)}}
+@keyframes mesh2{from{transform:translate(0,0)}to{transform:translate(-80px,-50px)}}
+@keyframes mesh3{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-30px) scale(1.15)}}
+@media (max-width:899px){ .hero.light .hpattern{filter:blur(50px)} .hero.light .o1{right:-10%;top:45%;width:90vw;height:90vw} .hero.light .o3{display:none} }
+@media (prefers-reduced-motion:reduce){ .hero.light .orb{animation:none} }
