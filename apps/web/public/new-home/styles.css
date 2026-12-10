@@ -1014,9 +1014,6 @@ footer a:hover{color:#FFC078}
  .hero.light .hcopy > :nth-child(2){animation-delay:90ms}
  .hero.light .hcopy > :nth-child(3){animation-delay:180ms}
  .hero.light .hcopy > :nth-child(4){animation-delay:270ms}
- .hero.light .hshot{animation:heroIn 1000ms cubic-bezier(.2,.7,.2,1) 150ms both}
- .hero.light .hshot img{animation:heroFloat 6s ease-in-out 1.2s infinite;transition:translate 600ms cubic-bezier(.2,.7,.2,1)}
- .podium{animation:podiumPulse 6s ease-in-out 1.2s infinite}
  @keyframes heroUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
  @keyframes heroIn{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
  @keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -1038,3 +1035,28 @@ footer a:hover{color:#FFC078}
 .mnav-links a.on{color:var(--deep)}
 .mnav-links a.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--grad);margin-right:10px;vertical-align:middle}
 .hnav .hmenu a.on,.hnav.solid .hmenu a.on,.hnav.fixed .hmenu a.on{color:var(--deep);font-weight:700}
+
+/* round 10: clearer navbar with a pill on the current page */
+.hnav,.hnav.solid,.hnav.fixed,.hero.light .hnav:not(.fixed){background:rgba(255,251,246,.86);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(219,91,41,.12)}
+.hmenu{gap:6px;font-size:15px;font-weight:600}
+.hmenu > a,.hmenu .megatrigger{padding:9px 16px;border-radius:999px;opacity:1;transition:background 200ms,color 200ms}
+.hnav .hmenu > a,.hnav .hmenu .megatrigger,.hero.light .hnav:not(.fixed) .hmenu > a,.hero.light .hnav:not(.fixed) .megatrigger{color:#2A2724}
+.hnav .hmenu > a:hover,.hnav .hmenu .megatrigger:hover{background:rgba(255,225,200,.6);color:var(--deep)}
+.hnav .hmenu a.on,.hnav.solid .hmenu a.on,.hnav.fixed .hmenu a.on,.hero.light .hnav:not(.fixed) .hmenu > a.on,.hero.light .hnav:not(.fixed) .megatrigger.on{background:#FFDDC2;color:#A43F18;font-weight:700}
+.hmenu > a.on::after,.hmenu .megatrigger.on::after{display:none}
+.mnav-links a.on{background:#FFDDC2;color:#A43F18;border-radius:14px;padding-left:16px;padding-right:16px}
+.mnav-links a.on::before{display:none}
+
+/* round 10: slow moving colour in the background of every section */
+.sec,.phead,.badges,.nextstep,.pdp,.abhero,.precious{position:relative;isolation:isolate;overflow:clip}
+@media (prefers-reduced-motion:no-preference){
+ .sec::after,.phead::after,.badges::after,.nextstep::after,.pdp::after{content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(28% 34% at 18% 30%,rgba(242,146,10,.11),transparent 70%),radial-gradient(26% 32% at 82% 72%,rgba(219,91,41,.08),transparent 70%),radial-gradient(20% 24% at 60% 12%,rgba(255,200,140,.16),transparent 70%);
+  animation:bgdrift 26s ease-in-out infinite alternate;will-change:transform}
+ .sec:nth-of-type(even)::after{animation-duration:32s;animation-direction:alternate-reverse}
+ .offers::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%);background-size:220% 100%;animation:sheen 9s ease-in-out infinite;pointer-events:none}
+ @keyframes bgdrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6%,-4%) scale(1.08)}100%{transform:translate(-5%,5%) scale(1.02)}}
+ @keyframes sheen{0%{background-position:120% 0}100%{background-position:-120% 0}}
+}
+@media (max-width:599px){ .sec::after,.phead::after,.badges::after,.nextstep::after,.pdp::after{animation-duration:40s} }
+.offers .wrap{position:relative;z-index:1}

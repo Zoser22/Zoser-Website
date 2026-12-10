@@ -306,17 +306,6 @@
     el.firstChild.nodeValue = "0%";
     requestAnimationFrame(step);
   }
-  /* hero packs follow the mouse a little, desktop only */
-  var shot = document.querySelector(".hero.light .hshot img");
-  if (shot && window.matchMedia("(hover:hover) and (min-width:900px)").matches) {
-    var hero = document.querySelector(".hero.light"), raf = 0, mx = 0, my = 0;
-    hero.addEventListener("mousemove", function (e) {
-      var r = hero.getBoundingClientRect();
-      mx = (e.clientX - r.left) / r.width - 0.5; my = (e.clientY - r.top) / r.height - 0.5;
-      if (!raf) raf = requestAnimationFrame(function () { raf = 0; shot.style.translate = (mx * -14).toFixed(1) + "px " + (my * -10).toFixed(1) + "px"; });
-    });
-    hero.addEventListener("mouseleave", function () { shot.style.translate = "0 0"; });
-  }
 })();
 
 /* ---------- highlight the current page in the menus ---------- */
