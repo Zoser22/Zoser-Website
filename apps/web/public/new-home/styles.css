@@ -961,3 +961,21 @@ footer a:hover{color:#FFC078}
 @keyframes mesh3{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-30px) scale(1.15)}}
 @media (max-width:899px){ .hero.light .hpattern{filter:blur(50px)} .hero.light .o1{right:-10%;top:45%;width:90vw;height:90vw} .hero.light .o3{display:none} }
 @media (prefers-reduced-motion:reduce){ .hero.light .orb{animation:none} }
+
+/* round 7: health waves across the hero */
+.hero.light{background:linear-gradient(180deg,#FFFBF6 0%,#FFF3E6 55%,#FFE9D4 100%);padding-bottom:170px}
+.hwaves{position:absolute;left:0;right:0;bottom:0;height:260px;overflow:hidden;pointer-events:none;z-index:1}
+.hw{position:absolute;left:0;bottom:0;width:4320px;height:260px;background-repeat:no-repeat;background-size:4320px 260px;will-change:transform}
+.hw.back{background-image:url(/new-home/img/wave-back.svg);animation:hwave 70s linear infinite}
+.hw.mid{background-image:url(/new-home/img/wave-mid.svg);animation:hwave 55s linear infinite}
+.hw.front{background-image:url(/new-home/img/wave-front.svg);animation:hwave 90s linear infinite reverse}
+@keyframes hwave{from{transform:translateX(0)}to{transform:translateX(-1440px)}}
+@keyframes hwavem{from{transform:translateX(0)}to{transform:translateX(-1008px)}}
+.hero.light .hshot{z-index:2}
+@media (max-width:899px){
+ .hero.light{padding-bottom:150px}
+ .hwaves{height:182px}
+ .hw{width:3024px;height:182px;background-size:3024px 182px}
+ .hw.back{animation-name:hwavem}.hw.mid{animation-name:hwavem}.hw.front{animation-name:hwavem}
+}
+@media (prefers-reduced-motion:reduce){ .hw{animation:none} }
