@@ -484,8 +484,8 @@ OFFERS = """<!-- ============ OFFERS STRIP ============ -->
 <section class="offers" aria-label="Offers">
   <div class="wrap ogrid">
     <div class="otitle"><span class="ok">Offers on every order</span><b>Buy more, pay less.</b></div>
-    <div class="oitem"><span class="obig">10%<small>off</small></span><span class="otxt"><b>Any 2 products</b>Mix kids and adults as you like.</span></div>
-    <div class="oitem"><span class="obig">15%<small>off</small></span><span class="otxt"><b>Any 3 products</b>Or more, the discount is taken off in the cart.</span></div>
+    <div class="oitem"><span class="obig" data-count="10">10%<small>off</small></span><span class="otxt"><b>Any 2 products</b>Mix kids and adults as you like.</span></div>
+    <div class="oitem"><span class="obig" data-count="15">15%<small>off</small></span><span class="otxt"><b>Any 3 products</b>Or more, the discount is taken off in the cart.</span></div>
     <div class="oitem"><span class="obig ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg></span><span class="otxt"><b>Free delivery</b>On orders of 600 EGP or more.</span></div>
   </div>
 </section>"""
