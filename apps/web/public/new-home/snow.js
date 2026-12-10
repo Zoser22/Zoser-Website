@@ -52,6 +52,33 @@
     var n = count();
     while (flakes.length < n) flakes.push(make(false));
     flakes.length = n;
+    cols = Math.ceil(W / STEP) + 1;
+    while (pile.length < cols) pile.push(5 + 3 * Math.sin(pile.length * 0.35) + Math.random() * 2);
+    pile.length = cols;
+    CAP = W < 600 ? 12 : 20;
+  }
+  /* Snow that settles along the bottom edge. Capped low, melts slowly. */
+  var pile = [], cols = 0, STEP = 8, CAP = 20;
+  function settle(x, amt) {
+    var i = Math.round(x / STEP);
+    for (var k = -4; k <= 4; k++) {
+      var j = i + k; if (j < 0 || j >= cols) continue;
+      pile[j] = Math.min(CAP, pile[j] + amt * (1 - Math.abs(k) / 5));
+    }
+  }
+  function drawPile(dt) {
+    for (var i = 0; i < cols; i++) pile[i] = Math.max(0, pile[i] - 0.0012 * dt);
+    for (var i = 1; i < cols - 1; i++) pile[i] = pile[i] * 0.96 + (pile[i - 1] + pile[i + 1]) * 0.02;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.moveTo(0, H);
+    for (var i = 0; i < cols; i++) ctx.lineTo(i * STEP, H - pile[i]);
+    ctx.lineTo(W, H); ctx.closePath();
+    var gr = ctx.createLinearGradient(0, H - CAP, 0, H);
+    gr.addColorStop(0, "rgba(255,255,255,.95)"); gr.addColorStop(1, "rgba(214,232,248,.95)");
+    ctx.shadowColor = "rgba(90,140,190,.35)"; ctx.shadowBlur = 6; ctx.shadowOffsetY = -1;
+    ctx.fillStyle = gr; ctx.fill();
+    ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.strokeStyle = "rgba(111,168,220,.45)"; ctx.lineWidth = 1; ctx.stroke();
   }
   function frame(t) {
     var dt = last ? Math.min(3, (t - last) / 16.7) : 1; last = t;
@@ -60,7 +87,9 @@
       var f = flakes[i];
       f.drift += 0.01 * dt; f.rot += f.vr * dt;
       f.y += f.vy * dt; f.x += Math.sin(f.drift) * f.sway * 0.4 * dt;
-      if (f.y > H + f.size || f.x < -f.size || f.x > W + f.size) { flakes[i] = make(true); continue; }
+      var gi = Math.round(f.x / STEP), ground = H - (gi >= 0 && gi < cols ? pile[gi] : 0);
+      if (f.y > ground - 2) { settle(f.x, f.dot ? 1.5 : 3); flakes[i] = make(true); continue; }
+      if (f.x < -f.size || f.x > W + f.size) { flakes[i] = make(true); continue; }
       ctx.globalAlpha = f.a;
       if (f.dot) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -71,6 +100,7 @@
         ctx.drawImage(f.img, -f.size / 2, -f.size / 2, f.size, f.size);
       }
     }
+    drawPile(dt);
     ctx.globalAlpha = 1;
     raf = requestAnimationFrame(frame);
   }
