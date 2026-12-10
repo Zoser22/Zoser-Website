@@ -36,8 +36,7 @@ ZONES = [
 PRODUCTS = [
     dict(
         key="liprone", name="Liprone", sub="Liposomal iron drops · 30 ml", cat="kids", price=200,
-        pk="pk_liprone.webp", imgs=5,
-        alts=["Liprone pack, front", "Liprone pack and dropper", "Liprone with a child", "Liprone at home", "Liprone pack label"],
+        pk="pk_liprone.webp", gallery=[("card/liprone.webp","Liprone drops, bottle and pack"),("p/liprone-ingredients.webp","Liprone with its four key ingredients"),("p/liprone-4.webp","Liprone supplement facts")],
         desc="Liposomal iron drops for children, with vitamin C, vitamin B12 and folic acid. "
              "Supports the normal formation of red blood cells and haemoglobin.",
         facts=[("Form", "Oral drops with a dropper"), ("Size", "30 ml"), ("Age", "From 6 months")],
@@ -54,9 +53,7 @@ PRODUCTS = [
     ),
     dict(
         key="kids-appetite", name="Kids Appetite Syrup", sub="Appetite and growth syrup · 125 ml", cat="kids", price=140,
-        pk="pk_kidsapp.webp", imgs=4,
-        alts=["Kids Appetite Syrup pack, front", "Kids Appetite Syrup with a child at the table", "Kids Appetite Syrup bottle and pack",
-              "Kids Appetite Syrup ingredients"],
+        pk="pk_kidsapp.webp", gallery=[("card/kids-appetite.webp","Kids Appetite Syrup, bottle and pack"),("p/kids-appetite-ingredients.webp","Kids Appetite Syrup ingredients")],
         variants=[("125 ml", 140, "kids-appetite"), ("250 ml", 200, "kids-appetite-250")],
         desc="Orange-flavoured syrup for children with L-lysine, vitamin B complex, iron, zinc and omega 3 fish oil. "
              "Supports a healthy appetite and normal growth.",
@@ -72,9 +69,7 @@ PRODUCTS = [
     ),
     dict(
         key="kids-daily-vit-sleep", name="Kids Daily-Vit Sleep", sub="Gentle sleep syrup · 60 ml", cat="kids", price=110,
-        pk="pk_kidssleep.webp", imgs=4,
-        alts=["Kids Daily-Vit Sleep pack, front", "Kids Daily-Vit Sleep at bedtime", "Kids Daily-Vit Sleep pack at night",
-              "Kids Daily-Vit Sleep pack"],
+        pk="pk_kidssleep.webp", gallery=[("card/kids-daily-vit-sleep.webp","Kids Daily-Vit Sleep, bottle and pack"),("p/kids-daily-vit-sleep-1.webp","A child asleep, with Kids Daily-Vit Sleep on the bedside table")],
         desc="Orange-flavoured syrup with 1 mg melatonin for children aged 4 and over. "
              "Helps settle a regular sleep routine, without a strong sedative effect.",
         facts=[("Form", "Syrup, orange flavour"), ("Size", "60 ml"), ("Age", "From 4 years")],
@@ -89,9 +84,7 @@ PRODUCTS = [
     ),
     dict(
         key="melatonin", name="Melatonin Drops", sub="Melatonin drops · 30 ml", cat="adults", price=180,
-        pk="pk_melatonin.webp", imgs=5,
-        alts=["Melatonin Drops pack, front", "Melatonin Drops at bedtime", "Melatonin Drops pack and bottle",
-              "Melatonin Drops on a bedside table", "Melatonin Drops pack label"],
+        pk="pk_melatonin.webp", gallery=[("card/melatonin.webp","Melatonin Drops, bottle and pack"),("p/melatonin-3.webp","Melatonin Drops leaflet"),("p/melatonin-4.webp","Melatonin Drops supplement facts")],
         desc="Melatonin drops, 2 mg per ml, with an orange flavour. "
              "Helps the body keep a regular sleep pattern, so you wake up ready for the day.",
         facts=[("Form", "Oral drops, orange flavour"), ("Size", "30 ml"), ("Strength", "2 mg per ml")],
@@ -106,8 +99,7 @@ PRODUCTS = [
     ),
     dict(
         key="eye-daily-vit", name="Eye Daily Vit", sub="Eye support capsules · 30 caps", cat="adults", price=200,
-        pk="pk_eye.webp", imgs=4,
-        alts=["Eye Daily Vit pack, front", "Eye Daily Vit pack", "Eye Daily Vit pack and eye", "Eye Daily Vit pack label"],
+        pk="pk_eye.webp", gallery=[("card/eye-daily-vit.webp","Eye Daily Vit pack"),("p/eye-daily-vit-1.webp","Eye Daily Vit pack"),("p/eye-daily-vit-2.webp","Eye Daily Vit pack and eye"),("p/eye-daily-vit-3.webp","Eye Daily Vit supplement facts")],
         desc="A 2 in 1 capsule with lutein and zeaxanthin, plus vitamins, minerals and antioxidants. "
              "Made for long days in front of a screen.",
         facts=[("Form", "Capsules"), ("Size", "30 capsules"), ("For", "Adults")],
@@ -124,9 +116,7 @@ PRODUCTS = [
     ),
     dict(
         key="double-care", name="Double Care Skin Gel", sub="Soothing skin gel · 50 g", cat="adults", price=120,
-        pk="pk_doublecare.webp", imgs=4,
-        alts=["Double Care Skin Gel pack, front", "Double Care Skin Gel being applied", "Double Care Skin Gel for the family",
-              "Double Care Skin Gel tube and pack"],
+        pk="pk_doublecare.webp", gallery=[("card/double-care.webp","Double Care Skin Gel, tube and pack"),("p/double-care-botanical.webp","Double Care Skin Gel with tea tree, aloe vera and jojoba")],
         desc="A light skin gel with aloe vera, panthenol and tea tree oil. "
              "Soothes redness, keeps skin from drying out and calms minor scratches and superficial burns.",
         facts=[("Form", "Skin gel, for external use"), ("Size", "50 g tube"), ("For", "The whole family")],
@@ -143,8 +133,7 @@ PRODUCTS = [
     ),
     dict(
         key="selenium-daily-vit", name="Selenium Daily Vit", sub="Immune support tablets · 30 tabs", cat="adults", price=155,
-        pk="pk_selenium.webp", imgs=2,
-        alts=["Selenium Daily Vit pack", "Selenium Daily Vit pack, front"],
+        pk="pk_selenium.webp", gallery=[("card/selenium-daily-vit.webp","Selenium Daily Vit pack"),("p/selenium-daily-vit-0.webp","Selenium Daily Vit pack, front"),("p/selenium-daily-vit-1.webp","Selenium Daily Vit pack")],
         desc="One tablet a day with 200 mcg selenium, vitamins A, C and E, and zinc. "
              "Supports the immune system and protects cells with antioxidants.",
         facts=[("Form", "Tablets"), ("Size", "30 tablets"), ("Dose", "1 a day")],
@@ -159,8 +148,8 @@ PRODUCTS = [
     ),
 ]
 BY = {p["key"]: p for p in PRODUCTS}
-HOME_ORDER = ["liprone", "kids-appetite", "kids-daily-vit-sleep", "melatonin", "eye-daily-vit", "double-care"]
-ALL_ORDER = HOME_ORDER + ["selenium-daily-vit"]
+HOME_ORDER = ["kids-appetite", "liprone", "melatonin", "double-care"]
+ALL_ORDER = ["liprone", "kids-appetite", "kids-daily-vit-sleep", "melatonin", "eye-daily-vit", "double-care", "selenium-daily-vit"]
 CATS = {
     "kids": dict(label="Kids", title="The kids' shelf", h="Better appetite, calmer sleep, <em>the right iron.</em>",
                  lead="Flavours children actually take, in doses written for their age. Every dose is printed on the pack."),
@@ -234,8 +223,6 @@ def topbar(home=False):
           <a class="mall" href="{B}/products/">See all products →</a>
         </div>
       </div>
-      <a href="{B}/kids/">Kids</a>
-      <a href="{B}/adults/">Adults</a>
       <a href="{B}/about/">About</a>
       <a href="{B}/contact/">Contact</a>
     </nav>
@@ -272,16 +259,24 @@ def mnav():
 </div>"""
 
 
+ICONS = {
+    "Facebook": '<path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/>',
+    "Instagram": '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/>',
+    "TikTok": '<path fill="currentColor" d="M16.6 3h-3.1v12.2a2.7 2.7 0 11-2.7-2.7c.3 0 .6 0 .8.1V9.4a5.8 5.8 0 105 5.8V9.1a7.3 7.3 0 004.1 1.3V7.3A4.2 4.2 0 0116.6 3z"/>',
+    "LinkedIn": '<path fill="currentColor" d="M4.5 9h3v11h-3zM6 3.8a1.8 1.8 0 110 3.6 1.8 1.8 0 010-3.6zM10 9h2.9v1.5h.1c.4-.8 1.4-1.7 3-1.7 3.1 0 3.7 2.1 3.7 4.8V20h-3v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V20H10z"/>',
+    "WhatsApp": '<path fill="currentColor" d="M12 2.5A9.4 9.4 0 003.9 16.6L2.6 21.4l4.9-1.3A9.4 9.4 0 1012 2.5zm0 17.1c-1.4 0-2.8-.4-4-1.1l-.3-.2-2.9.8.8-2.8-.2-.3a7.7 7.7 0 116.6 3.6zm4.2-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 01-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 00-.7.3 2.8 2.8 0 00-.9 2.1 4.9 4.9 0 001 2.6 11.2 11.2 0 004.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.5-.3z"/>',
+}
 SOCIAL = [
     ("Facebook", "https://www.facebook.com/share/1Dyb4uSfuh/"),
     ("Instagram", "https://www.instagram.com/zoserpharma"),
     ("TikTok", "https://www.tiktok.com/@zoser.pharma"),
     ("LinkedIn", "https://www.linkedin.com/company/zoser-pharma/"),
+    ("WhatsApp", f"https://wa.me/{MOBILE_TEL.lstrip('+')}"),
 ]
 
 
 def footer():
-    soc = "".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIAL)
+    soc = "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="Zoser Pharma on {n}" title="{n}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">{ICONS[n]}</svg></a>' for n, u in SOCIAL)
     return f"""<footer>
   <div class="wrap">
     <div class="fgrid">
@@ -291,7 +286,7 @@ def footer():
         <div class="fsoc">{soc}</div>
       </div>
       <div><h6>Shop</h6><ul><li><a href="{B}/products/">All products</a></li><li><a href="{B}/kids/">Kids</a></li><li><a href="{B}/adults/">Adults</a></li></ul></div>
-      <div><h6>Company</h6><ul><li><a href="{B}/about/">About Zoser</a></li><li><a href="{B}/contact/">Contact</a></li><li><a href="{B}/contact/#policies">Returns policy</a></li><li><a href="{B}/contact/#policies">Privacy policy</a></li></ul></div>
+      <div><h6>Company</h6><ul><li><a href="{B}/about/">About Zoser</a></li><li><a href="{B}/contact/">Contact</a></li></ul></div>
       <div><h6>Contact</h6><ul>
         <li>{ADDRESS}</li>
         <li><a href="tel:{PHONE_TEL}">{PHONE}</a></li>
@@ -300,7 +295,6 @@ def footer():
     </div>
     <div class="fbot">
       <div>© Zoser Pharma for Pharmaceutical Industries 2026</div>
-      <div class="r"><a href="{B}/contact/#policies">Returns</a><a href="{B}/contact/#policies">Privacy</a><a href="{B}/contact/#policies">Delivery</a></div>
     </div>
   </div>
 </footer>
@@ -330,15 +324,9 @@ def page(title, desc, body, cls=""):
 def card(key, tag=True):
     p = BY[key]
     t = f'<span class="tag">{"Kids" if p["cat"] == "kids" else "Adults"}</span>' if tag else ""
-    return f"""      <article class="card" data-cat="{p["cat"]}"><a class="plate scene-bg" style="--bg:url({B}/img/bg/bg-{key}.webp)" href="{purl(key)}">{t}<img src="{B}/img/{p["pk"]}" alt="{e(p["name"])} pack" loading="lazy"></a>
+    return f"""      <article class="card" data-cat="{p["cat"]}"><a class="plate photo" href="{purl(key)}">{t}<img src="{B}/img/card/{key}-600.webp" srcset="{B}/img/card/{key}-600.webp 600w, {B}/img/card/{key}.webp 1000w" sizes="(max-width: 599px) 48vw, 300px" width="600" height="600" alt="{e(p["name"])}" loading="lazy"></a>
         <div class="meta"><h3><a href="{purl(key)}">{e(p["name"])}</a></h3><div class="sub">{e(p["sub"])}</div>
         <div class="row"><span class="price">{p["price"]}<i>EGP</i></span><button type="button" class="add" data-add="{key}" aria-label="Add {e(p["name"])} to cart"><span class="l">Add to cart</span><span class="s">Add</span></button></div></div></article>"""
-
-
-def more_tile():
-    return f"""      <article class="card more"><a class="plate morep" href="{B}/products/"><div><div class="mph">Every product, one page</div><div class="mps">Kids and adults, with the dose, the size and the price beside each pack.</div><div class="mgo">See the full shelf →</div></div></a>
-        <div class="meta"><h3>Browse everything</h3><div class="sub">Filters, doses and prices in one grid</div>
-        <div class="row"><span class="price allp">All products</span><a class="add" href="{B}/products/">Open</a></div></div></article>"""
 
 
 def filters():
@@ -377,32 +365,39 @@ def crumbs(items):
 
 # ---------------------------------------------------------------- pages
 STORIES = [
-    ("kids-appetite", 1, "Kids appetite", "A child who will not eat.",
+    ("kids-appetite", "stage/kids-appetite.webp", "Kids appetite", "A child who will not eat.",
      "The plate stays full after an hour at the table, or your child eats and still loses weight. Kids Appetite Syrup brings together L-lysine, iron, zinc, vitamin B complex and omega 3 to support a healthy appetite and normal growth, in an orange taste children take."),
-    ("kids-daily-vit-sleep", 1, "Kids sleep", "Bedtime that never ends.",
+    ("kids-daily-vit-sleep", "p/kids-daily-vit-sleep-1.webp", "Kids sleep", "Bedtime that never ends.",
      "Broken sleep, or a hard time settling down at the end of the day. Kids Daily-Vit Sleep gives 1 mg of melatonin in an orange syrup, to help children from age 4 keep a calm, regular bedtime without a strong sedative effect."),
-    ("liprone", 2, "Kids iron", "Iron they will actually take.",
+    ("liprone", "p/liprone-2.webp", "Kids iron", "Iron they will actually take.",
      "The doctor asks for iron and the taste is the problem. Liprone is liposomal iron drops with vitamin C, vitamin B12 and folic acid. One millilitre a day from six months, to support healthy blood and everyday energy."),
-    ("melatonin", 1, "Adult sleep", "A head that will not switch off.",
+    ("melatonin", "stage/melatonin.webp", "Melatonin", "A head that will not switch off.",
      "Night shifts, late screens, waking up tired. Melatonin Drops give 2 mg per ml to help your body keep a regular sleep pattern, so you wake up ready for the day."),
-    ("eye-daily-vit", 2, "Adult eyes", "Tired eyes after a screen day.",
+    ("eye-daily-vit", "p/eye-daily-vit-2.webp", "Adult eyes", "Tired eyes after a screen day.",
      "Burning, tired eyes at the end of a long day on a laptop or a phone. Eye Daily Vit puts lutein and zeaxanthin together with vitamins and minerals, to help filter blue light and keep your eyes comfortable."),
-    ("double-care", 1, "Skin", "Redness, dryness and small scrapes.",
+    ("double-care", "stage/double-care.webp", "Skin", "Redness, dryness and small scrapes.",
      "A light gel for the whole family. Double Care Skin Gel uses aloe vera, panthenol and tea tree oil to calm redness, keep skin from drying out and soothe minor scratches and superficial burns."),
-    ("selenium-daily-vit", None, "Immunity", "Steady support on busy weeks.",
+    ("selenium-daily-vit", "stage/selenium-daily-vit.webp", "Immunity", "Steady support on busy weeks.",
      "Short nights, long days and a cold going around the office. Selenium Daily Vit is one tablet a day with selenium, vitamins A, C and E and zinc, to support your immune system and protect your cells with antioxidants."),
 ]
+
+
+STORY_ALT = {
+    "kids-appetite": "A family at lunch, with Kids Appetite Syrup on the table",
+    "kids-daily-vit-sleep": "A child asleep, with Kids Daily-Vit Sleep on the bedside table",
+    "liprone": "A child playing beside a Liprone pack",
+    "melatonin": "A man asleep, with Melatonin Drops on the bedside table",
+    "eye-daily-vit": "Eye Daily Vit pack",
+    "double-care": "A woman putting Double Care Skin Gel on her hand",
+    "selenium-daily-vit": "Selenium Daily Vit pack with selenium, vitamins A, C and E and zinc",
+}
 
 
 def build_stories():
     rows = []
     for i, (key, img, stage, title, text) in enumerate(STORIES):
         p = BY[key]
-        if img is None:
-            media = (f'<div class="smedia scene-bg packshot" style="--bg:url({B}/img/bg/bg-{key}.webp)">'
-                     f'<img src="{B}/img/{p["pk"]}" alt="{e(p["name"])} pack" loading="lazy"></div>')
-        else:
-            media = (f'<div class="smedia"><img src="{B}/img/p/{key}-{img}.webp" alt="{e(p["alts"][img])}" loading="lazy"></div>')
+        media = (f'<div class="smedia"><img src="{B}/img/{img}" width="1600" height="1200" alt="{e(STORY_ALT[key])}" loading="lazy"></div>')
         rows.append(f"""      <article class="story">
         {media}
         <div class="stext">
@@ -432,7 +427,7 @@ def build_home():
                                    "Dietary supplements for kids and adults, made in Egypt. Clear doses, printed on every pack."))
     s = s.replace("{{TOPBAR}}", topbar(home=True))
     s = s.replace("{{MNAV}}", mnav())
-    s = s.replace("{{GRID}}", "\n".join(card(k) for k in HOME_ORDER) + "\n" + more_tile())
+    s = s.replace("{{GRID}}", "\n".join(card(k) for k in HOME_ORDER))
     s = s.replace("{{FOOTER}}", footer() + "\n</body>\n</html>")
     s = s.replace("{{STORIES}}", build_stories())
     return s
@@ -506,12 +501,11 @@ def acc(title, inner, open_=False):
 
 def build_product(key):
     p = BY[key]
-    n = p["imgs"]
-    imgs = [f"{B}/img/p/{key}-{i}.webp" for i in range(n)]
-    main = f'<div class="gmain scene-bg" style="--bg:url({B}/img/bg/bg-{key}.webp)"><img id="gimg" src="{imgs[0]}" alt="{e(p["alts"][0])}"></div>'
+    imgs = [(f"{B}/img/{f}", alt) for f, alt in p["gallery"]]
+    main = f'<div class="gmain pics"><img id="gimg" src="{imgs[0][0]}" alt="{e(imgs[0][1])}"></div>'
     thumbs = "".join(
-        f'<button type="button" class="gth{" on" if i == 0 else ""}" data-src="{src}" data-alt="{e(p["alts"][i])}" aria-label="Show image {i + 1}"><img src="{src}" alt="" loading="lazy"></button>'
-        for i, src in enumerate(imgs))
+        f'<button type="button" class="gth{" on" if i == 0 else ""}" data-src="{src}" data-alt="{e(alt)}" aria-label="Show image {i + 1}"><img src="{src}" alt="" loading="lazy"></button>'
+        for i, (src, alt) in enumerate(imgs))
     facts = "".join(f"<li><b>{e(a)}</b><span>{e(b)}</span></li>" for a, b in p["facts"])
     if p.get("variants"):
         opts = "".join(
@@ -670,13 +664,6 @@ def build_contact():
       <button class="btn" type="submit">Send message</button>
       <p class="fhint">This opens your email app with the message ready to send.</p>
     </form>
-  </div>
-</section>
-<section class="sec wash" id="policies">
-  <div class="wrap">
-    <div class="eyebrow">Policies</div>
-    <h2>Returns, privacy and delivery.</h2>
-    <p class="lead">The full returns, privacy and delivery policies go here once the text is approved. Until then, call or email us and we answer any question about an order.</p>
   </div>
 </section>"""
     return page("Contact · Zoser Pharma", "Call, email or message Zoser Pharma.", body)
