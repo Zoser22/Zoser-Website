@@ -213,12 +213,11 @@ def topbar(home=False):
     <span>10% off any 2 products, 15% off any 3<b></b></span>
     <span>Free delivery on orders from 600 EGP<b></b></span>
     <span>Delivery to all governorates<b></b></span>
-    <span>Free pharmacist consultation with every order<b></b></span>
     <span>Genuine Zoser Pharma products<b></b></span>
     <span>Cash on delivery<b></b></span>
   </div></div>"""
     nav = f"""  <header class="{cls}" id="nav">
-    <a class="hbrand" href="{B}/" aria-label="Zoser Pharma home"><i></i>ZOSER PHARMA</a>
+    <a class="hbrand logo" href="{B}/" aria-label="Zoser Pharma home"><img src="{B}/img/logo.png" width="375" height="214" alt="Zoser Pharma"></a>
     <nav class="hmenu" aria-label="Main">
       <a href="{B}/">Home</a>
       <div class="hasmega">
@@ -256,7 +255,7 @@ def topbar(home=False):
 def mnav():
     return f"""<div class="mnav" id="mnav" hidden>
   <div class="mnav-top">
-    <a class="hbrand" href="{B}/"><i></i>ZOSER PHARMA</a>
+    <a class="hbrand logo" href="{B}/"><img src="{B}/img/logo.png" width="375" height="214" alt="Zoser Pharma"></a>
     <button class="mclose" type="button" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <nav class="mnav-links" aria-label="Mobile">
@@ -297,7 +296,7 @@ def footer():
   <div class="wrap">
     <div class="fgrid">
       <div class="fbrandcol">
-        <div class="fbrand"><i></i>ZOSER PHARMA</div>
+        <div class="fbrand logo"><img src="{B}/img/logo-white.png" width="338" height="193" alt="Zoser Pharma"></div>
         <div class="fp1">Dietary supplements for kids and adults, made in Egypt. Clear doses, printed on every pack.</div>
         <div class="fsoc">{soc}</div>
       </div>
@@ -366,7 +365,7 @@ def trust_strip(title="Simple to order, easy to ask."):
       <div class="ti"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M2.5 10h19"/></svg></div>
         <div><h5>Cash on delivery</h5><p>Pay the courier when the order arrives. No card needed.</p></div></div>
       <div class="ti"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 4v6c0 4-3 6.5-7 8-4-1.5-7-4-7-8V7z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg></div>
-        <div><h5>Free pharmacist consultation</h5><p>Ask about the dose before you order, on WhatsApp or by phone.</p></div></div>
+        <div><h5>10% off 2 products, 15% off 3</h5><p>The discount is taken off in the cart, no code needed.</p></div></div>
       <div class="ti"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M8 10h8M8 14h5"/></svg></div>
         <div><h5>Genuine Zoser products</h5><p>Made and packed by Zoser Pharma, not bought from a reseller.</p></div></div>
     </div>
@@ -502,7 +501,7 @@ BADGES = """<!-- ============ TRUST BADGES ============ -->
     <div class="badge"><span class="bart"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="#FFF1E2" stroke="none"/><path d="M30 28h36v46H30z" fill="#fff"/><path d="M30 38h36"/><path d="M37 48h3M44 48h15M37 56h3M44 56h15M37 64h3M44 64h10"/><path d="M40 20h16v8H40z" fill="#fff"/></svg></span>
       <h3>Clear doses</h3><p>The dose and the ingredients are printed on every pack.</p></div>
     <div class="badge"><span class="bart"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="#FFF1E2" stroke="none"/><circle cx="42" cy="34" r="9" fill="#fff"/><path d="M24 76v-8a18 18 0 0136 0v8" fill="#fff"/><path d="M36 52l6 8 6-8"/><path d="M42 60v16"/><rect x="58" y="22" width="22" height="16" rx="5" fill="#fff"/><path d="M63 38l-2 6 7-6M64 30h10M69 25v10"/></svg></span>
-      <h3>Pharmacist support</h3><p>Free advice before you order, by phone or WhatsApp.</p></div>
+      <h3>Cash on delivery</h3><p>Pay the courier in cash when your order arrives.</p></div>
   </div>
 </section>"""
 
@@ -549,7 +548,7 @@ def build_listing():
 </section>
 {OFFERS}
 {trust_strip()}
-{next_step("Not sure yet?", "Start from what you need.", "Pick what you want to support, like a good appetite or a restful night, and see the product made for it.", ("Find your need", f"{B}/needs/"), ("Ask a pharmacist", f"{B}/contact/"))}"""
+{next_step("Not sure yet?", "Start from what you need.", "Pick what you want to support, like a good appetite or a restful night, and see the product made for it.", ("Find your need", f"{B}/needs/"), ("Contact us", f"{B}/contact/"))}"""
     return page("All products · Zoser Pharma", "Every Zoser Pharma supplement for kids and adults, with doses and prices.", body)
 
 
@@ -689,7 +688,7 @@ def build_needs():
 </section>
 {build_stories(header=False)}
 {OFFERS}
-{next_step("Next step", "Found your need?", "Add the product to your cart. Two products get 10% off, three get 15% off.", ("Shop all products", f"{B}/products/"), ("Ask a pharmacist", f"{B}/contact/"))}"""
+{next_step("Next step", "Found your need?", "Add the product to your cart. Two products get 10% off, three get 15% off.", ("Shop all products", f"{B}/products/"), ("Contact us", f"{B}/contact/"))}"""
     return page("Your needs · Zoser Pharma", "Find the Zoser Pharma product for your need: appetite, sleep, iron, eyes, skin and immunity.", body)
 
 
@@ -765,7 +764,7 @@ def build_about():
       <div>
         <span class="abic">{ic["diamond"]}</span>
         <div class="eyebrow">Our values</div>
-        <h2>The yardstick for how we think and act.</h2>
+        <h2>The mindset behind how we think and act.</h2>
         <p class="lead">Our values are the essence of what ties us together, today and tomorrow.</p>
       </div>
       <blockquote class="valquote">At ZOSER Pharma, we do business on the basis of common values. These values guide how we deal with customers and business partners every day, and how we work together as a team.</blockquote>
@@ -822,7 +821,7 @@ def build_contact():
     </form>
   </div>
 </section>
-{next_step("Next step", "Know what you need?", "Order online and pay cash on delivery, or call us first and a pharmacist helps you choose.", ("Shop all products", f"{B}/products/"), ("Find your need", f"{B}/needs/"))}"""
+{next_step("Next step", "Know what you need?", "Order online and pay cash on delivery, or call us first with any question.", ("Shop all products", f"{B}/products/"), ("Find your need", f"{B}/needs/"))}"""
     return page("Contact · Zoser Pharma", "Call, email or message Zoser Pharma.", body)
 
 

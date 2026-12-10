@@ -931,3 +931,14 @@ footer a:hover{color:#FFC078}
 @media (max-width:899px){ .bgrid{grid-template-columns:repeat(2,1fr);row-gap:40px} }
 @media (max-width:399px){ .bart{width:86px;height:86px} }
 .stagesec.nohead{padding-top:56px}.stagesec.nohead .stories{margin-top:0}
+
+/* round 5: logo and a richer hero background */
+.hbrand.logo img{height:54px;width:auto;display:block}
+.mnav .hbrand.logo img{height:40px}
+.fbrand.logo img{height:60px;width:auto;display:block}
+@media (max-width:599px){ .hbrand.logo img{height:38px} }
+.hero.light{background:linear-gradient(180deg,#FFF9F3 0%,#FFF3E8 100%)}
+.hero.light .hpattern{background:url(/new-home/img/hero-bg-v3.svg) right center/cover no-repeat,url(/new-home/img/hero-pattern-v2.svg) center/cover no-repeat;opacity:1}
+.hero.light .hpattern::after{content:"";position:absolute;inset:0;background:url(/new-home/img/hero-pattern-v2.svg) center/cover no-repeat;opacity:0}
+.hero.light .orb{opacity:.55}
+@media (max-width:899px){ .hero.light .hpattern{background-position:70% 85%,center} }
