@@ -326,3 +326,108 @@
   if (!exact) mob.forEach(function (a) { if (a.getAttribute("href") === sec) exact = a; });
   if (exact) { exact.classList.add("on"); exact.setAttribute("aria-current", "page"); }
 })();
+
+/* Search: the magnifier in the navbar opens a search bar with live results
+   over products and pages (data in catalog.js, ZP.search). */
+(function () {
+  var data = (window.ZP && window.ZP.search) || [];
+  var btns = document.querySelectorAll(".hsearch");
+  if (!data.length || !btns.length) return;
+  function norm(s) {
+    return (s || "").toLowerCase()
+      .replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[ً-ْ]/g, "")
+      .replace(/[^\w؀-ۿ ]+/g, " ");
+  }
+  data.forEach(function (d) { d._t = norm(d.t); d._all = norm(d.t + " " + d.s + " " + d.k); });
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+
+  var wrap = document.createElement("div");
+  wrap.className = "srch"; wrap.hidden = true;
+  wrap.innerHTML =
+    '<div class="srch-scrim" data-sclose></div>' +
+    '<div class="srch-panel" role="dialog" aria-modal="true" aria-label="Search">' +
+      '<div class="srch-bar">' +
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>' +
+        '<input type="search" id="srch-in" placeholder="Search products, needs or pages" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="srch-list" aria-autocomplete="list">' +
+        '<button type="button" class="srch-x" data-sclose aria-label="Close search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '</div>' +
+      '<div class="srch-res" id="srch-list" role="listbox" aria-label="Results"></div>' +
+    '</div>';
+  document.body.appendChild(wrap);
+  var input = wrap.querySelector("input"), list = wrap.querySelector(".srch-res"), active = -1, shown = [], opener = null;
+
+  function score(d, toks) {
+    var sc = 0;
+    for (var i = 0; i < toks.length; i++) {
+      var t = toks[i];
+      if (d._all.indexOf(t) < 0) return 0;
+      sc += d._t.indexOf(t) === 0 ? 6 : d._t.indexOf(t) > 0 ? 4 : 1;
+    }
+    return sc + (d.g === "Products" ? 0.5 : 0);
+  }
+  function row(d, i) {
+    var pic = d.i ? '<img src="' + esc(d.i) + '" alt="">' :
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    return '<a class="srch-row" role="option" id="srch-o' + i + '" href="' + esc(d.u) + '"><span class="srch-pic">' + pic +
+      '</span><span><b>' + esc(d.t) + '</b><small>' + esc(d.s) + '</small></span></a>';
+  }
+  function render() {
+    var q = norm(input.value).trim(), toks = q ? q.split(/\s+/) : [];
+    active = -1; input.removeAttribute("aria-activedescendant");
+    if (!toks.length) {
+      shown = data.filter(function (d) { return d.g === "Pages"; }).slice(0, 4).concat(data.filter(function (d) { return d.g === "Products"; }).slice(0, 4));
+    } else {
+      shown = data.map(function (d) { return [score(d, toks), d]; }).filter(function (x) { return x[0] > 0; })
+        .sort(function (a, b) { return b[0] - a[0]; }).map(function (x) { return x[1]; }).slice(0, 8);
+    }
+    if (!shown.length) {
+      list.innerHTML = '<div class="srch-empty"><b>No results for “' + esc(input.value.trim()) + '”</b>' +
+        '<span>Try a product name, or a need like sleep, iron or skin.</span><a class="tlink" href="/products/">See all products</a></div>';
+      return;
+    }
+    var html = "", group = "";
+    shown.forEach(function (d, i) {
+      var g = toks.length ? d.g : (d.g === "Pages" ? "Go to" : "Popular products");
+      if (g !== group) { html += '<div class="srch-g">' + g + "</div>"; group = g; }
+      html += row(d, i);
+    });
+    list.innerHTML = html;
+  }
+  function setActive(i) {
+    var rows = list.querySelectorAll(".srch-row");
+    if (!rows.length) return;
+    active = (i + rows.length) % rows.length;
+    rows.forEach(function (r, k) { r.classList.toggle("on", k === active); r.setAttribute("aria-selected", k === active ? "true" : "false"); });
+    input.setAttribute("aria-activedescendant", rows[active].id);
+    rows[active].scrollIntoView({ block: "nearest" });
+  }
+  function open(e) {
+    if (e) e.preventDefault();
+    opener = document.activeElement;
+    var mn = document.getElementById("mnav"); if (mn && !mn.hidden) { var c = mn.querySelector(".mclose"); if (c) c.click(); }
+    wrap.hidden = false; document.documentElement.classList.add("srch-open");
+    requestAnimationFrame(function () { wrap.classList.add("in"); });
+    input.value = ""; render(); input.focus();
+  }
+  function close() {
+    wrap.classList.remove("in"); document.documentElement.classList.remove("srch-open");
+    wrap.hidden = true;
+    if (opener && opener.focus) opener.focus();
+  }
+  btns.forEach(function (b) { b.setAttribute("role", "button"); b.setAttribute("aria-label", "Search"); b.addEventListener("click", open); });
+  wrap.addEventListener("click", function (e) { if (e.target.closest("[data-sclose]")) close(); });
+  input.addEventListener("input", render);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+    else if (e.key === "Enter") {
+      var rows = list.querySelectorAll(".srch-row"), r = rows[active < 0 ? 0 : active];
+      if (r && input.value.trim()) { e.preventDefault(); location.href = r.getAttribute("href"); }
+      else if (r && active >= 0) { e.preventDefault(); location.href = r.getAttribute("href"); }
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !wrap.hidden) close();
+    else if (e.key === "/" && wrap.hidden && !/input|textarea|select/i.test((document.activeElement || {}).tagName || "")) open(e);
+  });
+})();
