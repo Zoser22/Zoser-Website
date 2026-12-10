@@ -543,7 +543,6 @@ def build_listing():
     <div class="grid">
 {grid}
     </div>
-    <div class="note">Prices and pack sizes as listed on the current site.</div>
   </div>
 </section>
 {OFFERS}

@@ -1,4 +1,4 @@
-/* Zoser Pharma new-design preview: ticker, nav, mega menu, mobile menu, filters,
+/* Zoser Pharma website: ticker, nav, mega menu, mobile menu, filters,
    cart (kept in this browser only), product page, checkout. */
 (function () {
   var ZP = window.ZP || { items: {}, freeFrom: 600 };
