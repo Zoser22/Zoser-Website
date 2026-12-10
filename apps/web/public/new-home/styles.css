@@ -994,3 +994,11 @@ footer a:hover{color:#FFC078}
  .hw.back,.hw.mid,.hw.front,.hw.edge{animation-name:hwavem2}
 }
 @keyframes hwavem2{from{transform:translateX(0)}to{transform:translateX(-982px)}}
+
+/* round 8b: no icons, four flowing gradient waves */
+.hw.back{animation:hwave 60s linear infinite}
+.hw.mid{animation:hwave 42s linear infinite reverse}
+.hw.front{animation:hwave 34s linear infinite}
+.hw.deep{background-image:url(/new-home/img/wave-deep.svg);animation:hwave 50s linear infinite reverse}
+@media (max-width:899px){ .hw.deep{animation-name:hwavem2} }
+@media (prefers-reduced-motion:reduce){ .hw{animation:none} }
