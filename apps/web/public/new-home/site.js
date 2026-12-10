@@ -229,7 +229,12 @@
     var d = discount();
     $("#codiscrow").hidden = !d;
     if (d) { $("#codisclbl").textContent = discLabel(); $("#codisc").textContent = "− " + money(d); }
-    $("#codel").textContent = fee === null ? (sub >= ZP.freeFrom && sub > 0 ? "Free" : "Choose a governorate") : fee === 0 ? "Free" : money(fee);
+    var gsel = document.getElementById("gov");
+    $("#codelrow").hidden = fee === null; $("#codelhint").hidden = fee !== null;
+    if (fee !== null) {
+      $("#codellbl").textContent = "Delivery to " + gsel.value.split(" (")[0];
+      $("#codel").textContent = fee === 0 ? "Free" : money(fee);
+    }
     $("#cotot").textContent = money(sub - d + (fee || 0));
   }
   if (coform) {

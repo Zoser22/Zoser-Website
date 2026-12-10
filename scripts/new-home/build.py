@@ -237,6 +237,7 @@ def topbar(home=False):
           <a class="mall" href="{B}/products/">See all products →</a>
         </div>
       </div>
+      <a href="{B}/needs/">Your needs</a>
       <a href="{B}/about/">About</a>
       <a href="{B}/contact/">Contact</a>
     </nav>
@@ -263,6 +264,7 @@ def mnav():
     <a href="{B}/products/">All products</a>
     <a href="{B}/kids/">Kids</a>
     <a href="{B}/adults/">Adults</a>
+    <a href="{B}/needs/">Your needs</a>
     <a href="{B}/about/">About</a>
     <a href="{B}/contact/">Contact</a>
   </nav>
@@ -299,7 +301,7 @@ def footer():
         <div class="fp1">Dietary supplements for kids and adults, made in Egypt. Clear doses, printed on every pack.</div>
         <div class="fsoc">{soc}</div>
       </div>
-      <div><h6>Shop</h6><ul><li><a href="{B}/products/">All products</a></li><li><a href="{B}/kids/">Kids</a></li><li><a href="{B}/adults/">Adults</a></li></ul></div>
+      <div><h6>Shop</h6><ul><li><a href="{B}/products/">All products</a></li><li><a href="{B}/kids/">Kids</a></li><li><a href="{B}/adults/">Adults</a></li><li><a href="{B}/needs/">Your needs</a></li></ul></div>
       <div><h6>Company</h6><ul><li><a href="{B}/about/">About Zoser</a></li><li><a href="{B}/contact/">Contact</a></li></ul></div>
       <div><h6>Contact</h6><ul>
         <li>{ADDRESS}</li>
@@ -372,6 +374,16 @@ def trust_strip(title="Simple to order, easy to ask."):
 </section>"""
 
 
+def next_step(k, title, text, primary, secondary=None):
+    sec = f'<a class="tlink" href="{secondary[1]}">{secondary[0]}</a>' if secondary else ""
+    return f"""<section class="nextstep">
+  <div class="wrap nsrow">
+    <div><div class="nsk">{k}</div><h2>{title}</h2><p>{text}</p></div>
+    <div class="nsacts"><a class="btn" href="{primary[1]}">{primary[0]}</a>{sec}</div>
+  </div>
+</section>"""
+
+
 def crumbs(items):
     parts = []
     for label, href in items:
@@ -409,9 +421,13 @@ STORY_ALT = {
 }
 
 
-def build_stories():
+HOME_STAGES = ["kids-appetite", "melatonin", "double-care", "selenium-daily-vit"]
+
+
+def build_stories(keys=None, more=False):
     rows = []
-    for i, (key, img, stage, title, text) in enumerate(STORIES):
+    picked = [st for st in STORIES if keys is None or st[0] in keys]
+    for i, (key, img, stage, title, text) in enumerate(picked):
         p = BY[key]
         media = (f'<div class="smedia"><img src="{B}/img/{img}" width="1600" height="1200" alt="{e(STORY_ALT[key])}" loading="lazy"></div>')
         rows.append(f"""      <article class="story">
@@ -423,6 +439,8 @@ def build_stories():
           <a class="slink" href="{purl(key)}">See {e(p["name"])} <span>→</span></a>
         </div>
       </article>""")
+    more_link = (f'    <div class="smore"><a class="btn" href="{B}/needs/">See all {len(STORIES)} needs</a>'
+                 f'<span>Sleep, iron, eyes and more, each with the product that fits it.</span></div>') if more else ""
     return f"""<!-- ============ SUPPORT AT EVERY STAGE ============ -->
 <section class="sec stagesec" id="stages">
   <div class="wrap">
@@ -432,6 +450,7 @@ def build_stories():
     <div class="stories">
 {chr(10).join(rows)}
     </div>
+{more_link}
   </div>
 </section>"""
 
@@ -480,7 +499,10 @@ def build_home():
     s = s.replace("{{MNAV}}", mnav())
     s = s.replace("{{GRID}}", "\n".join(card(k) for k in HOME_ORDER))
     s = s.replace("{{FOOTER}}", footer() + "\n</body>\n</html>")
-    s = s.replace("{{STORIES}}", OFFERS + "\n\n" + build_stories())
+    s = s.replace("{{STORIES}}", OFFERS + "\n\n" + build_stories(HOME_STAGES, more=True))
+    s = s.replace("{{NEXT}}", next_step("Next step", "Ready when you are.",
+                  "Pick a product, add it to the cart and pay cash when it arrives. Two or more products get a discount.",
+                  ("Shop all products", f"{B}/products/"), ("Find your need first", f"{B}/needs/")))
     s = s.replace("{{CATS}}", cat_tiles())
     return s
 
@@ -508,7 +530,9 @@ def build_listing():
     <div class="note">Prices and pack sizes as listed on the current site.</div>
   </div>
 </section>
-{trust_strip()}"""
+{OFFERS}
+{trust_strip()}
+{next_step("Not sure yet?", "Start from what you need.", "Tell us the problem, like a child who will not eat or nights without sleep, and see the product made for it.", ("Find your need", f"{B}/needs/"), ("Ask a pharmacist", f"{B}/contact/"))}"""
     return page("All products · Zoser Pharma", "Every Zoser Pharma supplement for kids and adults, with doses and prices.", body)
 
 
@@ -539,6 +563,7 @@ def build_category(cat):
     <p class="othercat">Looking for the {"adults'" if other == "adults" else "kids'"} shelf? <a class="tlink" href="{B}/{other}/">Shop {CATS[other]["label"].lower()} products</a></p>
   </div>
 </section>
+{OFFERS}
 {trust_strip()}"""
     return page(f'{c["label"]} · Zoser Pharma', c["lead"], body)
 
@@ -636,44 +661,116 @@ def build_product(key):
     return page(f'{p["name"]} · Zoser Pharma', p["desc"], body, cls="has-sticky")
 
 
-def build_about():
+def build_needs():
     body = f"""<section class="phead wash">
   <div class="wrap">
-    {crumbs([("Home", B + "/"), ("About Zoser", None)])}
-    <div class="eyebrow">About Zoser</div>
-    <h1 class="ph1">Made in Egypt, <em>for everyday stages.</em></h1>
-    <p class="lead">Zoser Pharma for Pharmaceutical Industries makes dietary supplements for children, and for the adults looking after them.</p>
+    {crumbs([("Home", B + "/"), ("Your needs", None)])}
+    <div class="eyebrow">Your needs</div>
+    <h1 class="ph1">Start from the problem, <em>we show the product.</em></h1>
+    <p class="lead">Seven everyday needs, from a child who will not eat to tired eyes after a screen day. Find yours, read what helps, then go straight to the product.</p>
   </div>
 </section>
-<section class="sec">
-  <div class="wrap about">
-    <div>
-      <div class="eyebrow">Who we are</div>
-      <h2>Clear doses,<br>printed on every pack.</h2>
-      <p>Zoser Pharma for Pharmaceutical Industries makes dietary supplements for the two shelves most Egyptian homes actually shop: children, and the adults looking after them.</p>
-      <p>The dose and the ingredients are printed on every pack, in the same place and the same size, so you can compare one product with the next without a magnifying glass. If a question is not answered on the pack, a pharmacist answers it before you order.</p>
-      <p class="alink"><a class="tlink" href="tel:{PHONE_TEL}">Talk to a pharmacist</a></p>
-    </div>
-    <div class="acard">
-      <div class="k">Company</div>
-      <h4>Zoser Pharma for Pharmaceutical Industries</h4>
-      <ul>
-        <li><b>Address</b><span>{ADDRESS}</span></li>
-        <li><b>Phone</b><span><a href="tel:{PHONE_TEL}">{PHONE}</a></span></li>
-        <li><b>Email</b><span><a href="mailto:{EMAIL}">{EMAIL}</a></span></li>
-        <li><b>Delivery</b><span>Cash on delivery, to all governorates</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-<section class="sec wash">
+{build_stories()}
+{OFFERS}
+{next_step("Next step", "Found your need?", "Add the product to your cart. Two products get 10% off, three get 15% off.", ("Shop all products", f"{B}/products/"), ("Ask a pharmacist", f"{B}/contact/"))}"""
+    return page("Your needs · Zoser Pharma", "Find the Zoser Pharma product for your need: appetite, sleep, iron, eyes, skin and immunity.", body)
+
+
+def build_about():
+    ic = {
+        "eye": '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M24 10C13 10 5 18.5 2 24c3 5.5 11 14 22 14s19-8.5 22-14c-3-5.5-11-14-22-14zm0 23a9 9 0 110-18 9 9 0 010 18z"/><circle cx="24" cy="24" r="5.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="21.5" cy="21.5" r="1.8" fill="currentColor"/></svg>',
+        "target": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 4v9M24 35v9M4 24h9M35 24h9"/></svg>',
+        "diamond": '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M14 14h20l8 9-18 19L6 23zm-3.5 9h8.2l4 13.3zm11.2 0h4.6L24 34.5zm7.6 0h8.2l-12.2 13.3zM11 20l4-4.5L17.6 20zm9.5 0L24 15.7 27.5 20zm9.9 0 2.6-4.5 4 4.5z"/><path d="M24 3v5M12 6l2.5 4M36 6l-2.5 4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+        "people": '<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="24" cy="13" r="6.5"/><circle cx="11" cy="17" r="5"/><circle cx="37" cy="17" r="5"/><path d="M14 40v-8a10 10 0 0120 0v8z"/><path d="M3 38v-6a8 8 0 0110.5-7.6A13 13 0 0011 32v6zM45 38v-6a8 8 0 00-10.5-7.6A13 13 0 0137 32v6z"/></svg>',
+        "bullseye": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><circle cx="22" cy="26" r="17"/><circle cx="22" cy="26" r="10"/><circle cx="22" cy="26" r="3.5" fill="currentColor"/><path d="M22 26L40 8M34 6v8h8"/></svg>',
+    }
+    values = [
+        ("Responsibility", "We own our work and its effect on patients.", '<path d="M12 3l8 3.5v5.5c0 5-3.5 8-8 9.5-4.5-1.5-8-4.5-8-9.5V6.5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'),
+        ("Integrity", "We do what we say, even when no one checks.", '<path d="M12 4v16M5 20h14M5 8h14M5 8l-3 6a3 3 0 006 0zM19 8l-3 6a3 3 0 006 0z"/>'),
+        ("Achievement", "We set clear goals and deliver on them.", '<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4a3 3 0 003 4M16 6h4a3 3 0 01-3 4M12 13v4M8 20h8M9.5 17h5"/>'),
+        ("Courage", "We try new things and take hard decisions.", '<path d="M12 3c1 4 5 5.5 5 10a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5.5 1-8.5z"/>'),
+        ("Respect", "We listen to patients, partners and each other.", '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.6 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/>'),
+        ("Transparency", "We share what we know, openly and clearly.", '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.2 3.5 5 3.5 8s-1 5.8-3.5 8c-2.5-2.2-3.5-5-3.5-8s1-5.8 3.5-8z"/>'),
+    ]
+    vals = "".join(
+        f'<li class="vchip"><span class="vic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{svg}</svg></span><b>{n}</b><span>{d}</span></li>'
+        for n, d, svg in values)
+    body = f"""<section class="abhero">
   <div class="wrap">
-    <div class="eyebrow">What we make</div>
-    <h2>Two shelves. <em>One for them, one for you.</em></h2>
-{cat_tiles()}
+    {crumbs([("Home", B + "/"), ("About Zoser", None)])}
+    <div class="eyebrow">About ZOSER Pharma</div>
+    <h1 class="abquote">“Patients are the center of <em>everything</em> we do.”</h1>
+    <p class="lead">This is the core of our business and services.</p>
+    <nav class="abjump" aria-label="On this page">
+      <a href="#who">Who we are</a><a href="#vision">Vision and mission</a><a href="#values">Our values</a><a href="#strategy">Our strategy</a>
+    </nav>
   </div>
-</section>"""
-    return page("About Zoser · Zoser Pharma", "Zoser Pharma makes dietary supplements for kids and adults in Egypt.", body)
+</section>
+
+<section class="sec" id="who">
+  <div class="wrap abwho">
+    <div class="abwhotxt">
+      <span class="abic">{ic["people"]}</span>
+      <div class="eyebrow">About ZOSER Pharma</div>
+      <h2>One of the fastest growing pharmaceutical companies in Egypt.</h2>
+      <p>ZOSER Pharma for Pharmaceutical Industries is recognized as one of the fastest growing pharmaceutical companies in the Egyptian market. We combine two business models built for the Egyptian market, and we provide essential products that help patients live a better life.</p>
+    </div>
+    <div class="abmodels">
+      <div class="abmodel"><span class="abn">01</span><b>Toll manufacturing</b><p>Pharmaceutical products made under contract, for the Egyptian market.</p></div>
+      <div class="abmodel"><span class="abn">02</span><b>Importation</b><p>Finished pharmaceuticals, medical devices, medical nutrition and food supplements.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wash" id="vision">
+  <div class="wrap vmgrid">
+    <article class="vmcard vision">
+      <span class="abic">{ic["eye"]}</span>
+      <div class="vmk">Our vision</div>
+      <p>To be a promising company that provides effective, high quality pharmaceutical products and services, on a scientific and ethical basis.</p>
+    </article>
+    <article class="vmcard mission">
+      <span class="abic">{ic["target"]}</span>
+      <div class="vmk">Our mission</div>
+      <p>To become one of the most valued partners for healthcare professionals, employees and patients, by continuously developing and manufacturing a wide range of pharmaceutical products for a better quality of life.</p>
+    </article>
+  </div>
+</section>
+
+<section class="precious" aria-label="Human life is precious">
+  <svg class="pulse" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60h420l30-40 40 80 34-60 22 20h654" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="wrap"><p class="pbig">Human life <em>is precious.</em></p><p class="psmall">Every product we make or import starts from that idea.</p></div>
+</section>
+
+<section class="sec" id="values">
+  <div class="wrap">
+    <div class="valhead">
+      <div>
+        <span class="abic">{ic["diamond"]}</span>
+        <div class="eyebrow">Our values</div>
+        <h2>The yardstick for how we think and act.</h2>
+        <p class="lead">Our values are the essence of what ties us together, today and tomorrow.</p>
+      </div>
+      <blockquote class="valquote">At ZOSER Pharma, we do business on the basis of common values. These values guide how we deal with customers and business partners every day, and how we work together as a team.</blockquote>
+    </div>
+    <ul class="vgrid">{vals}</ul>
+  </div>
+</section>
+
+<section class="sec wash" id="strategy">
+  <div class="wrap">
+    <span class="abic">{ic["bullseye"]}</span>
+    <div class="eyebrow">Company strategy</div>
+    <h2>Aimed at success, <em>fair to everyone involved.</em></h2>
+    <ol class="stratrow">
+      <li><span class="abn">01</span><b>Balanced</b><p>Our strategy aims for success, and it equally respects the interests of our employees, customers, providers of capital and society.</p></li>
+      <li><span class="abn">02</span><b>Clear direction</b><p>Our values and strategy give our employees clear direction in their daily work.</p></li>
+      <li><span class="abn">03</span><b>A better life</b><p>We aim to make great things happen, and to help patients, customers, partners and our communities live a better life.</p></li>
+    </ol>
+  </div>
+</section>
+{next_step("Next step", "See what we make.", "Supplements for kids and adults, with the dose printed on every pack.", ("Shop all products", f"{B}/products/"), ("Find your need", f"{B}/needs/"))}"""
+    return page("About Zoser · Zoser Pharma", "ZOSER Pharma: our vision, mission, values and strategy. Patients are the center of everything we do.", body, cls="aboutpg")
 
 
 def build_contact():
@@ -707,14 +804,15 @@ def build_contact():
       <p class="fhint">This opens your email app with the message ready to send.</p>
     </form>
   </div>
-</section>"""
+</section>
+{next_step("Next step", "Know what you need?", "Order online and pay cash on delivery, or call us first and a pharmacist helps you choose.", ("Shop all products", f"{B}/products/"), ("Find your need", f"{B}/needs/"))}"""
     return page("Contact · Zoser Pharma", "Call, email or message Zoser Pharma.", body)
 
 
 def build_checkout():
     opts = []
     for label, fee, govs in ZONES:
-        opts.append(f'<optgroup label="{e(label)} · {fee} EGP">' +
+        opts.append(f'<optgroup label="{e(label)}">' +
                     "".join(f'<option value="{e(g)}" data-fee="{fee}">{e(g)}</option>' for g in govs) + "</optgroup>")
     body = f"""<section class="phead wash slim">
   <div class="wrap">
@@ -741,7 +839,8 @@ def build_checkout():
       <div id="colist"></div>
       <div class="drow"><span>Subtotal</span><b id="cosub">0 EGP</b></div>
       <div class="drow disc" id="codiscrow" hidden><span id="codisclbl">Discount</span><b id="codisc">0 EGP</b></div>
-      <div class="drow"><span>Delivery</span><b id="codel">Choose a governorate</b></div>
+      <div class="drow" id="codelrow" hidden><span id="codellbl">Delivery</span><b id="codel"></b></div>
+      <p class="dpick" id="codelhint">Choose your governorate to see the delivery cost.</p>
       <div class="drow total"><span>Total</span><b id="cotot">0 EGP</b></div>
       <p class="dnote">10% off any 2 products, 15% off any 3. Free delivery on orders from {FREE_FROM} EGP.</p>
     </aside>
@@ -781,6 +880,7 @@ def main():
     for p in PRODUCTS:
         write(f'products/{p["key"]}/index.html', build_product(p["key"]))
     write("about/index.html", build_about())
+    write("needs/index.html", build_needs())
     write("contact/index.html", build_contact())
     write("checkout/index.html", build_checkout())
     write("catalog.js", catalog_js())
