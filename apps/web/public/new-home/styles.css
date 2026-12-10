@@ -1024,9 +1024,9 @@ footer a:hover{color:#FFC078}
  .btn:hover,.allbtn:hover{transform:translateY(-2px)}
  .btn:hover::after,.allbtn:hover::after{left:120%}
  /* offers circles breathe once they appear */
- .oitem.in .obig{animation:obig 700ms cubic-bezier(.2,.9,.3,1.3) calc(var(--rd,0ms) + 150ms) both}
- @keyframes obig{from{transform:scale(.6)}to{transform:scale(1)}}
- .badge.in .bart{animation:obig 700ms cubic-bezier(.2,.9,.3,1.3) calc(var(--rd,0ms) + 100ms) both}
+ .oitem.in .obig{animation:obig 700ms cubic-bezier(.2,.7,.2,1) calc(var(--rd,0ms) + 150ms) both}
+ @keyframes obig{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+ .badge.in .bart{animation:obig 700ms cubic-bezier(.2,.7,.2,1) calc(var(--rd,0ms) + 100ms) both}
 }
 
 /* current page in the menus */
@@ -1060,3 +1060,13 @@ footer a:hover{color:#FFC078}
 }
 @media (max-width:599px){ .sec::after,.phead::after,.badges::after,.nextstep::after,.pdp::after{animation-duration:40s} }
 .offers .wrap{position:relative;z-index:1}
+
+/* round 10b: fine flowing lines in tinted sections, calm and slow */
+.sec.wash::before,.phead::before,.nextstep::before,.badges::before{content:"";position:absolute;left:0;right:0;bottom:0;height:220px;z-index:-1;pointer-events:none;
+ background:url(/new-home/img/flow-lines.svg) 0 100%/1440px 220px repeat-x;opacity:.9}
+.phead::before{height:140px;opacity:.6}
+@media (prefers-reduced-motion:no-preference){
+ .sec.wash::before,.phead::before,.nextstep::before,.badges::before{animation:flow 70s linear infinite}
+ @keyframes flow{from{background-position:0 100%}to{background-position:-1440px 100%}}
+}
+@media (max-width:599px){ .sec.wash::before,.phead::before,.nextstep::before,.badges::before{height:150px;background-size:980px 150px;opacity:.7} }
