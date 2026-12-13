@@ -28,6 +28,14 @@ for (const g of ["Fayoum", "Beni Suef", "Minya", "Asyut", "Sohag", "Qena", "Luxo
 
 const money = (n) => (Math.round(n * 100) / 100).toFixed(2);
 const str = (v, max) => String(v ?? "").trim().slice(0, max);
+// Shopify wants phone numbers in international (E.164) format: 010... becomes +2010...
+function intl(p) {
+  const d = p.replace(/[^0-9+]/g, "");
+  if (d.startsWith("+")) return d;
+  if (d.startsWith("00")) return "+" + d.slice(2);
+  if (d.startsWith("0")) return "+20" + d.slice(1);
+  return "+" + d;
+}
 
 let cached = null;
 async function adminToken(shop) {
@@ -78,6 +86,7 @@ module.exports = async function handler(req, res) {
     const rate = count >= 3 ? 0.15 : count >= 2 ? 0.1 : 0;
     const discount = Math.round(subtotal * rate);
     const delivery = subtotal >= FREE_FROM ? 0 : fee;
+    const phoneIntl = intl(phone);
     const parts = name.split(/\s+/);
     const addr = {
       first_name: parts[0],
@@ -87,10 +96,10 @@ module.exports = async function handler(req, res) {
       province: gov.split(" (")[0],
       country: "Egypt",
       country_code: "EG",
-      phone,
+      phone: phoneIntl,
     };
     const order = {
-      phone,
+      phone: phoneIntl,
       currency: "EGP",
       financial_status: "pending",
       send_receipt: false,
