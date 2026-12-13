@@ -248,9 +248,25 @@
         var bad = $(":invalid", coform); if (bad) bad.focus(); return;
       }
       err.hidden = true;
-      try { localStorage.removeItem(KEY); } catch (x) {}
-      coform.hidden = true; $(".cosum").hidden = true; $("#codone").hidden = false;
-      render(); window.scrollTo(0, 0);
+      var btn = $("button[type=submit]", coform), label = btn && btn.textContent;
+      if (btn) { btn.disabled = true; btn.textContent = "Placing your order..."; }
+      var f = new FormData(coform);
+      fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: f.get("name"), phone: f.get("phone"), gov: f.get("gov"),
+          address: f.get("address"), notes: f.get("notes"),
+          items: lines().map(function (l) { return { id: l.id, qty: l.qty }; })
+        })
+      }).then(function (r) { if (!r.ok) throw new Error("order"); return r.json(); }).then(function () {
+        try { localStorage.removeItem(KEY); } catch (x) {}
+        coform.hidden = true; $(".cosum").hidden = true; $("#codone").hidden = false;
+        render(); window.scrollTo(0, 0);
+      }).catch(function () {
+        err.textContent = "We could not place your order. Please try again, or call us."; err.hidden = false;
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+      });
     });
   }
 
