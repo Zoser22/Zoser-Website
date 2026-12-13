@@ -13,9 +13,24 @@ export type Order = {
 
 /**
  * Called when the customer presses "Place order".
- * Connect this to your backend, email service or order system.
- * Throw an error to show a failure message to the customer.
+ * Sends the order to our API route, which creates it in Shopify.
+ * Throws on failure so the checkout shows an error message.
  */
 export async function submitOrder(order: Order): Promise<void> {
-  console.log("ZOSER order", order);
+  const res = await fetch("/api/orders", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      id: order.id,
+      promo: order.promo,
+      customer: order.customer,
+      items: order.items.map(({ slug, name, qty }) => ({ slug, name, qty })),
+      totals: {
+        offerDiscount: order.totals.offerDiscount,
+        promoDiscount: order.totals.promoDiscount,
+        delivery: order.totals.delivery,
+      },
+    }),
+  });
+  if (!res.ok) throw new Error("Order failed");
 }
