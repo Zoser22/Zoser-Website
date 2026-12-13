@@ -1,0 +1,85 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo \"Static site, nothing to install\"",
+  "buildCommand": "echo \"Static site, prebuilt in site/\"",
+  "outputDirectory": "site",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/new-home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/new-home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/new-home/:path*/",
+      "destination": "/:path*/",
+      "permanent": true
+    },
+    {
+      "source": "/new-home/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "destination": "/products/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/",
+      "destination": "/products/",
+      "permanent": true
+    },
+    {
+      "source": "/categories/kids-vitamins",
+      "destination": "/kids/",
+      "permanent": true
+    },
+    {
+      "source": "/categories/kids-vitamins/",
+      "destination": "/kids/",
+      "permanent": true
+    },
+    {
+      "source": "/categories/adult-vitamins",
+      "destination": "/adults/",
+      "permanent": true
+    },
+    {
+      "source": "/categories/adult-vitamins/",
+      "destination": "/adults/",
+      "permanent": true
+    },
+    {
+      "source": "/categories/:slug*",
+      "destination": "/products/",
+      "permanent": true
+    },
+    {
+      "source": "/account",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/account/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/orders",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/orders/",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
+}

@@ -1,8 +1,0 @@
-{
-  "name": "@zoser/ui",
-  "version": "0.1.0",
-  "private": true,
-  "exports": {
-    "./brand.css": "./brand.css"
-  }
-}
