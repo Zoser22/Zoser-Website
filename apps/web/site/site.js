@@ -10,12 +10,14 @@
   function pixel(name, params, eventID) {
     var a = ["track", name, params || {}];
     if (eventID) a.push({ eventID: eventID });
-    try { (window._zpq = window._zpq || []).push(a); } catch (e) {}
+    try {
+      if (typeof window.fbq === "function") window.fbq.apply(window, a);
+      else (window._zpq = window._zpq || []).push(a);
+    } catch (e) {}
   }
   function pixelItems(ls) {
     return {
       content_ids: ls.map(function (l) { return l.id; }),
-      contents: ls.map(function (l) { return { id: l.id, quantity: l.qty, item_price: ZP.items[l.id].price }; }),
       content_type: "product",
       num_items: ls.reduce(function (s, l) { return s + l.qty; }, 0),
       currency: "EGP"
@@ -113,12 +115,12 @@
     return '<span><b>15% off</b> applied to your order.</span>';
   }
   function add(id, qty) {
+    var it = ZP.items[id];
+    if (it) pixel("AddToCart", { content_ids: [id], content_name: it.name, content_type: "product",
+      num_items: qty, value: it.price * qty, currency: "EGP" });
     var c = load(), f = c.filter(function (l) { return l.id === id; })[0];
     if (f) f.qty = Math.min(20, f.qty + qty); else c.push({ id: id, qty: qty });
     save(c);
-    var it = ZP.items[id];
-    if (it) pixel("AddToCart", { content_ids: [id], content_name: it.name, content_type: "product",
-      contents: [{ id: id, quantity: qty, item_price: it.price }], value: it.price * qty, currency: "EGP" });
     $$(".hcart").forEach(function (h) { h.classList.remove("bump"); void h.offsetWidth; h.classList.add("bump"); });
   }
   function setQty(id, qty) {
