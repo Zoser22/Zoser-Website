@@ -24,6 +24,28 @@
     };
   }
 
+  /* Where the visit came from: ad links carry utm_* and fbclid. Kept for 30 days in this browser
+     and sent with the order, so each order can be traced to its campaign in Shopify. */
+  var ATTR_KEY = "zp-attr";
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search), keep = {}, any = false;
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"].forEach(function (k) {
+        var v = q.get(k); if (v) { keep[k] = v.slice(0, 100); any = true; }
+      });
+      if (any) {
+        keep.landing = location.pathname; keep.t = Date.now();
+        localStorage.setItem(ATTR_KEY, JSON.stringify(keep));
+      }
+    } catch (e) {}
+  })();
+  function attribution() {
+    try {
+      var a = JSON.parse(localStorage.getItem(ATTR_KEY));
+      return a && Date.now() - a.t < 30 * 864e5 ? a : null;
+    } catch (e) { return null; }
+  }
+
   /* ---------- ticker ---------- */
   var track = $(".ticker .track");
   function buildTicker() {
@@ -283,7 +305,7 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: f.get("name"), phone: f.get("phone"), gov: f.get("gov"),
-          address: f.get("address"), notes: f.get("notes"),
+          address: f.get("address"), notes: f.get("notes"), attr: attribution(),
           items: lines().map(function (l) { return { id: l.id, qty: l.qty }; })
         })
       }).then(function (r) { if (!r.ok) throw new Error("order"); return r.json(); }).then(function (data) {

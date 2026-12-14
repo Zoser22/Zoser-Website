@@ -98,6 +98,12 @@ module.exports = async function handler(req, res) {
       country_code: "EG",
       phone: phoneIntl,
     };
+    // Where the customer came from (ad link parameters saved by site.js); text only, length-limited.
+    const at = body.attr && typeof body.attr === "object" ? body.attr : {};
+    const attr = {};
+    for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "landing"])
+      if (at[k]) attr[k] = str(at[k], 100).replace(/[^\w\-.:/+ %]/g, "");
+    const fromMeta = !!attr.fbclid || /^(fb|facebook|ig|instagram|meta)/i.test(attr.utm_source || "");
     const order = {
       phone: phoneIntl,
       currency: "EGP",
@@ -105,9 +111,10 @@ module.exports = async function handler(req, res) {
       send_receipt: false,
       send_fulfillment_receipt: false,
       source_name: "zoserpharma.com",
-      tags: "website, cash-on-delivery",
+      tags: "website, cash-on-delivery" + (fromMeta ? ", meta-ads" : "") + (attr.utm_campaign ? ", campaign-" + attr.utm_campaign.replace(/[ ,]+/g, "-").slice(0, 40) : ""),
       note: "Cash on delivery" + (notes ? "\nCourier notes: " + notes : ""),
       gateway: "Cash on Delivery",
+      note_attributes: Object.keys(attr).map((k) => ({ name: k, value: attr[k] })),
       line_items,
       shipping_lines: [{ title: "Delivery - " + gov.split(" (")[0], price: money(delivery), code: "WEBSITE" }],
       shipping_address: addr,
