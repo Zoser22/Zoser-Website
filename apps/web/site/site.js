@@ -6,6 +6,21 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function money(n) { return Math.round(n).toLocaleString("en-US") + " EGP"; }
+  /* Meta Pixel: events wait in _zpq until /api/meta-pixel loads; with no Pixel ID they go nowhere */
+  function pixel(name, params, eventID) {
+    var a = ["track", name, params || {}];
+    if (eventID) a.push({ eventID: eventID });
+    try { (window._zpq = window._zpq || []).push(a); } catch (e) {}
+  }
+  function pixelItems(ls) {
+    return {
+      content_ids: ls.map(function (l) { return l.id; }),
+      contents: ls.map(function (l) { return { id: l.id, quantity: l.qty, item_price: ZP.items[l.id].price }; }),
+      content_type: "product",
+      num_items: ls.reduce(function (s, l) { return s + l.qty; }, 0),
+      currency: "EGP"
+    };
+  }
 
   /* ---------- ticker ---------- */
   var track = $(".ticker .track");
@@ -101,6 +116,9 @@
     var c = load(), f = c.filter(function (l) { return l.id === id; })[0];
     if (f) f.qty = Math.min(20, f.qty + qty); else c.push({ id: id, qty: qty });
     save(c);
+    var it = ZP.items[id];
+    if (it) pixel("AddToCart", { content_ids: [id], content_name: it.name, content_type: "product",
+      contents: [{ id: id, quantity: qty, item_price: it.price }], value: it.price * qty, currency: "EGP" });
     $$(".hcart").forEach(function (h) { h.classList.remove("bump"); void h.offsetWidth; h.classList.add("bump"); });
   }
   function setQty(id, qty) {
@@ -190,6 +208,8 @@
   });
   var addbig = document.getElementById("addbig");
   if (addbig) {
+    var vid = addbig.getAttribute("data-id"), vit = ZP.items[vid];
+    if (vit) pixel("ViewContent", { content_ids: [vid], content_name: vit.name, content_type: "product", value: vit.price, currency: "EGP" });
     var qty = document.getElementById("qty");
     var clamp = function () { qty.value = Math.max(1, Math.min(20, parseInt(qty.value, 10) || 1)); };
     $(".qminus").addEventListener("click", function () { qty.value = (parseInt(qty.value, 10) || 1) - 1; clamp(); });
@@ -238,6 +258,10 @@
     $("#cotot").textContent = money(sub - d + (fee || 0));
   }
   if (coform) {
+    if (lines().length) {
+      var ic = pixelItems(lines()); ic.value = subtotal() - discount();
+      pixel("InitiateCheckout", ic);
+    }
     $("#gov").addEventListener("change", renderCheckout);
     coform.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -251,6 +275,7 @@
       var btn = $("button[type=submit]", coform), label = btn && btn.textContent;
       if (btn) { btn.disabled = true; btn.textContent = "Placing your order..."; }
       var f = new FormData(coform);
+      var bought = lines(), paid = subtotal() - discount() + (deliveryFee() || 0);
       fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -259,7 +284,10 @@
           address: f.get("address"), notes: f.get("notes"),
           items: lines().map(function (l) { return { id: l.id, qty: l.qty }; })
         })
-      }).then(function (r) { if (!r.ok) throw new Error("order"); return r.json(); }).then(function () {
+      }).then(function (r) { if (!r.ok) throw new Error("order"); return r.json(); }).then(function (data) {
+        /* event ID is the Shopify order number, so a repeat or a server-side event with the same ID counts once */
+        var pp = pixelItems(bought); pp.value = paid;
+        pixel("Purchase", pp, "order-" + String((data && data.order) || Date.now()).replace(/[^0-9A-Za-z-]/g, ""));
         try { localStorage.removeItem(KEY); } catch (x) {}
         coform.hidden = true; $(".cosum").hidden = true; $("#codone").hidden = false;
         render(); window.scrollTo(0, 0);

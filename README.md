@@ -17,3 +17,5 @@ and commit the result. Pushing to `main` deploys to production.
 The winter snow is in `apps/web/site/snow.js`. To remove it, delete that file and its `<script>` tag in `scripts/site/build.py`, then rebuild.
 
 Orders: the checkout does not send orders anywhere yet. Connect it before relying on online orders.
+
+Meta Pixel: set `META_PIXEL_ID` (digits only) in the Vercel project's environment variables and redeploy. `api/meta-pixel.js` serves the pixel with that ID; with no ID nothing is tracked. Events: PageView (every page), ViewContent (product page), AddToCart, InitiateCheckout (checkout page with items), Purchase (after the order is placed, event ID `order-<Shopify order number>`).
