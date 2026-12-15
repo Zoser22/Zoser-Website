@@ -55,6 +55,11 @@ module.exports = async function handler(req, res) {
       { input: { lines, attributes, buyerIdentity: { countryCode: "EG" } } });
     const c = out.cartCreate;
     if (!c.cart || (c.userErrors && c.userErrors.length)) throw new Error("cart " + JSON.stringify(c.userErrors));
+    // Only send the customer to a checkout address we expect. If Shopify's primary domain is still the
+    // main site, the link would point back at this site (a 404), so use our own checkout instead.
+    const host = new URL(c.cart.checkoutUrl).hostname;
+    const allowed = [shop, process.env.CHECKOUT_HOST || "shop.zoserpharma.com"];
+    if (!allowed.includes(host)) throw new Error("unexpected checkout host " + host);
     return res.status(200).json({ ok: true, url: c.cart.checkoutUrl });
   } catch (e) {
     console.error("checkout failed", e && e.message);
