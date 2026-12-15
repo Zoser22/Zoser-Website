@@ -322,6 +322,26 @@
     });
   }
 
+  /* ---------- Shopify checkout (only when the server is switched to it; otherwise nothing changes) ---------- */
+  function cookie(n) { var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; }
+  function toShopify(onFallback) {
+    var a = attribution() || {};
+    a.fbp = cookie("_fbp"); a.fbc = cookie("_fbc");
+    fetch("/api/checkout", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items: lines().map(function (l) { return { id: l.id, qty: l.qty }; }), attr: a })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.url) window.location.href = d.url; else onFallback();
+    }).catch(onFallback);
+  }
+  document.addEventListener("click", function (e) {
+    var go = e.target.closest(".dgo");
+    if (!go || go.classList.contains("disabled") || !lines().length) return;
+    e.preventDefault();
+    toShopify(function () { window.location.href = "/checkout/"; });
+  });
+  if (coform && lines().length) toShopify(function () {});
+
   render();
 
   /* ---------- bundles notify ---------- */
